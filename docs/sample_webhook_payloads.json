@@ -1,0 +1,598 @@
+[
+    {
+        "input": {
+            "signalFixture": {
+                "id": "signal_gh_0001",
+                "requestId": "request_signal_gh_0001",
+                "provider": "github",
+                "customer": {
+                    "id": "githubOwner:198646957"
+                },
+                "receivedAt": "2026-01-10T00:00:00.000Z",
+                "canonicalUri": "canonical://cus_test_acme_1/github/issue-comment/acme-inc/rocket/42/1001",
+                "canonicalUriData": {
+                    "kind": "github/issue-comment",
+                    "owner": "acme-inc",
+                    "repo": "rocket",
+                    "issueNumber": 42,
+                    "commentId": 1001,
+                    "provider": "github"
+                },
+                "eventType": "issue_comment",
+                "eventAction": "created"
+            },
+            "routingContent": [
+                {
+                    "type": "text",
+                    "text": "Signal: signal_gh_0001\nEnv: test\nProvider: github\nEvent type: issue_comment\nEvent action: created\n\nwebhook.json:\n```json\n{\n  \"action\": \"created\",\n  \"comment\": {\n    \"id\": 1001,\n    \"body\": \"FYI: CI is green again after re-running the workflow.\",\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/42#issuecomment-1001\",\n    \"user\": {\n      \"id\": \"gh_user_octocat\",\n      \"login\": \"octocat\",\n      \"type\": \"User\"\n    }\n  },\n  \"issue\": {\n    \"number\": 42,\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/42\",\n    \"title\": \"Example issue 42\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_octocat\",\n    \"login\": \"octocat\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"issue_comment\",\n  \"issue\": {\n    \"assigneeUsernames\": [],\n    \"authorUsername\": \"octocat\",\n    \"labels\": [],\n    \"number\": 42,\n    \"state\": \"open\",\n    \"title\": \"Example issue 42\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/42\"\n  },\n  \"comment\": {\n    \"authorUsername\": \"octocat\",\n    \"body\": \"FYI: CI is green again after re-running the workflow.\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/42#issuecomment-1001\"\n  },\n  \"signedImages\": null\n}\n```"
+                }
+            ],
+            "candidateTasks": []
+        }
+    },
+    {
+        "input": {
+            "signalFixture": {
+                "id": "signal_gh_0002",
+                "requestId": "request_signal_gh_0002",
+                "provider": "github",
+                "customer": {
+                    "id": "githubOwner:198646957"
+                },
+                "receivedAt": "2026-01-10T00:01:00.000Z",
+                "canonicalUri": "canonical://cus_test_acme_1/github/issue-comment/acme-inc/rocket/42/1002",
+                "canonicalUriData": {
+                    "kind": "github/issue-comment",
+                    "owner": "acme-inc",
+                    "repo": "rocket",
+                    "issueNumber": 42,
+                    "commentId": 1002,
+                    "provider": "github"
+                },
+                "sender": {
+                    "id": "gh_user_alice",
+                    "isBot": false,
+                    "isCharlie": false,
+                    "username": "alice"
+                },
+                "eventType": "issue_comment",
+                "eventAction": "created"
+            },
+            "routingContent": [
+                {
+                    "type": "text",
+                    "text": "Signal: signal_gh_0002\nEnv: test\nProvider: github\nEvent type: issue_comment\nEvent action: created\n\nwebhook.json:\n```json\n{\n  \"action\": \"created\",\n  \"comment\": {\n    \"id\": 1002,\n    \"body\": \"Here is the previous snippet (not a request):\\n\\n```\\n// mention in code: @charlie\\nconsole.log('hello');\\n```\",\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/42#issuecomment-1002\",\n    \"user\": {\n      \"id\": \"gh_user_alice\",\n      \"login\": \"alice\",\n      \"type\": \"User\"\n    }\n  },\n  \"issue\": {\n    \"number\": 42,\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/42\",\n    \"title\": \"Example issue 42\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_alice\",\n    \"login\": \"alice\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"issue_comment\",\n  \"issue\": {\n    \"assigneeUsernames\": [],\n    \"authorUsername\": \"alice\",\n    \"labels\": [],\n    \"number\": 42,\n    \"state\": \"open\",\n    \"title\": \"Example issue 42\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/42\"\n  },\n  \"comment\": {\n    \"authorUsername\": \"alice\",\n    \"body\": \"Here is the previous snippet (not a request):\\n\\n```\\n// mention in code: @charlie\\nconsole.log('hello');\\n```\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/42#issuecomment-1002\"\n  },\n  \"signedImages\": null\n}\n```"
+                }
+            ],
+            "candidateTasks": []
+        }
+    },
+    {
+        "input": {
+            "signalFixture": {
+                "id": "signal_gh_0003",
+                "requestId": "request_signal_gh_0003",
+                "provider": "github",
+                "customer": {
+                    "id": "githubOwner:198646957"
+                },
+                "receivedAt": "2026-01-10T00:02:00.000Z",
+                "canonicalUri": "canonical://cus_test_acme_1/github/issue-comment/acme-inc/rocket/42/1003",
+                "canonicalUriData": {
+                    "kind": "github/issue-comment",
+                    "owner": "acme-inc",
+                    "repo": "rocket",
+                    "issueNumber": 42,
+                    "commentId": 1003,
+                    "provider": "github"
+                },
+                "eventType": "issue_comment",
+                "eventAction": "created"
+            },
+            "routingContent": [
+                {
+                    "type": "text",
+                    "text": "Signal: signal_gh_0003\nEnv: test\nProvider: github\nEvent type: issue_comment\nEvent action: created\n\nwebhook.json:\n```json\n{\n  \"action\": \"created\",\n  \"comment\": {\n    \"id\": 1003,\n    \"body\": \"> @charlie can you review this?\\n\\nQuoting the above from an earlier comment. No new request in this message.\",\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/42#issuecomment-1003\",\n    \"user\": {\n      \"id\": \"gh_user_octocat\",\n      \"login\": \"octocat\",\n      \"type\": \"User\"\n    }\n  },\n  \"issue\": {\n    \"number\": 42,\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/42\",\n    \"title\": \"Example issue 42\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_octocat\",\n    \"login\": \"octocat\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"issue_comment\",\n  \"issue\": {\n    \"assigneeUsernames\": [],\n    \"authorUsername\": \"octocat\",\n    \"labels\": [],\n    \"number\": 42,\n    \"state\": \"open\",\n    \"title\": \"Example issue 42\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/42\"\n  },\n  \"comment\": {\n    \"authorUsername\": \"octocat\",\n    \"body\": \"> @charlie can you review this?\\n\\nQuoting the above from an earlier comment. No new request in this message.\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/42#issuecomment-1003\"\n  },\n  \"signedImages\": null\n}\n```"
+                }
+            ],
+            "candidateTasks": []
+        }
+    },
+    {
+        "input": {
+            "signalFixture": {
+                "id": "signal_gh_0005",
+                "requestId": "request_signal_gh_0005",
+                "provider": "github",
+                "customer": {
+                    "id": "githubOwner:198646957"
+                },
+                "receivedAt": "2026-01-10T00:04:00.000Z",
+                "canonicalUri": "canonical://cus_test_acme_1/github/issue-comment/acme-inc/rocket/7/2001",
+                "canonicalUriData": {
+                    "kind": "github/issue-comment",
+                    "owner": "acme-inc",
+                    "repo": "rocket",
+                    "issueNumber": 7,
+                    "commentId": 2001,
+                    "provider": "github"
+                },
+                "sender": {
+                    "id": "gh_user_bob",
+                    "isBot": false,
+                    "isCharlie": false,
+                    "username": "bob"
+                },
+                "mentionsCharlie": false,
+                "eventType": "issue_comment",
+                "eventAction": "created"
+            },
+            "routingContent": [
+                {
+                    "type": "text",
+                    "text": "Signal: signal_gh_0005\nEnv: test\nProvider: github\nEvent type: issue_comment\nEvent action: created\n\nwebhook.json:\n```json\n{\n  \"action\": \"created\",\n  \"comment\": {\n    \"id\": 2001,\n    \"body\": \"charlie can you take a look and suggest what to do next?\\n\\nhttps://github.com/acme-inc/rocket/issues/7\",\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/7#issuecomment-2001\",\n    \"user\": {\n      \"id\": \"gh_user_bob\",\n      \"login\": \"bob\",\n      \"type\": \"User\"\n    }\n  },\n  \"issue\": {\n    \"number\": 7,\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/7\",\n    \"title\": \"Example issue 7\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_bob\",\n    \"login\": \"bob\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"issue_comment\",\n  \"issue\": {\n    \"assigneeUsernames\": [],\n    \"authorUsername\": \"bob\",\n    \"labels\": [],\n    \"number\": 7,\n    \"state\": \"open\",\n    \"title\": \"Example issue 7\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/7\"\n  },\n  \"comment\": {\n    \"authorUsername\": \"bob\",\n    \"body\": \"charlie can you take a look and suggest what to do next?\\n\\nhttps://github.com/acme-inc/rocket/issues/7\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/7#issuecomment-2001\"\n  },\n  \"signedImages\": null\n}\n```"
+                }
+            ],
+            "candidateTasks": []
+        }
+    },
+    {
+        "input": {
+            "signalFixture": {
+                "id": "signal_gh_0006",
+                "requestId": "request_signal_gh_0006",
+                "provider": "github",
+                "customer": {
+                    "id": "githubOwner:198646957"
+                },
+                "receivedAt": "2026-01-10T00:05:00.000Z",
+                "canonicalUri": "canonical://cus_test_acme_1/github/pull-request/acme-inc/rocket/123",
+                "canonicalUriData": {
+                    "kind": "github/pull-request",
+                    "owner": "acme-inc",
+                    "repo": "rocket",
+                    "pullNumber": 123,
+                    "provider": "github"
+                },
+                "sender": {
+                    "id": "gh_user_alice",
+                    "isBot": false,
+                    "isCharlie": false,
+                    "username": "alice"
+                },
+                "mentionsCharlie": true,
+                "eventType": "pull_request",
+                "eventAction": "opened"
+            },
+            "routingContent": [
+                {
+                    "type": "text",
+                    "text": "Signal: signal_gh_0006\nEnv: test\nProvider: github\nEvent type: pull_request\nEvent action: opened\n\nwebhook.json:\n```json\n{\n  \"action\": \"opened\",\n  \"pull_request\": {\n    \"number\": 123,\n    \"html_url\": \"https://github.com/acme-inc/rocket/pull/123\",\n    \"body\": \"@charlie please review https://github.com/acme-inc/rocket/pull/123\\n\\nFocus on correctness and missing tests.\",\n    \"title\": \"Example PR 123\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_alice\",\n    \"login\": \"alice\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"pull_request\",\n  \"pullRequest\": {\n    \"authorUsername\": \"alice\",\n    \"baseRef\": \"master\",\n    \"headRef\": \"feature\",\n    \"isDraft\": false,\n    \"isMerged\": null,\n    \"labels\": [],\n    \"number\": 123,\n    \"state\": \"open\",\n    \"title\": \"Example PR 123\",\n    \"url\": \"https://github.com/acme-inc/rocket/pull/123\"\n  },\n  \"counts\": {\n    \"commentCount\": null,\n    \"commitCount\": null,\n    \"diffFileCount\": null,\n    \"reviewCount\": null\n  },\n  \"signedImages\": null\n}\n```"
+                }
+            ],
+            "candidateTasks": []
+        }
+    },
+    {
+        "input": {
+            "signalFixture": {
+                "id": "signal_gh_0007",
+                "requestId": "request_signal_gh_0007",
+                "provider": "github",
+                "customer": {
+                    "id": "githubOwner:198646957"
+                },
+                "receivedAt": "2026-01-10T00:06:00.000Z",
+                "canonicalUri": "canonical://cus_test_acme_1/github/pull-request/acme-inc/rocket/124",
+                "canonicalUriData": {
+                    "kind": "github/pull-request",
+                    "owner": "acme-inc",
+                    "repo": "rocket",
+                    "pullNumber": 124,
+                    "provider": "github"
+                },
+                "eventType": "pull_request",
+                "eventAction": "review_requested"
+            },
+            "routingContent": [
+                {
+                    "type": "text",
+                    "text": "Signal: signal_gh_0007\nEnv: test\nProvider: github\nEvent type: pull_request\nEvent action: review_requested\n\nwebhook.json:\n```json\n{\n  \"action\": \"review_requested\",\n  \"requested_reviewer\": {\n    \"login\": \"CharlieHelps\"\n  },\n  \"pull_request\": {\n    \"number\": 124,\n    \"html_url\": \"https://github.com/acme-inc/rocket/pull/124\",\n    \"title\": \"Example PR 124\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_octocat\",\n    \"login\": \"octocat\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"pull_request\",\n  \"pullRequest\": {\n    \"authorUsername\": \"octocat\",\n    \"baseRef\": \"master\",\n    \"headRef\": \"feature\",\n    \"isDraft\": false,\n    \"isMerged\": null,\n    \"labels\": [],\n    \"number\": 124,\n    \"state\": \"open\",\n    \"title\": \"Example PR 124\",\n    \"url\": \"https://github.com/acme-inc/rocket/pull/124\"\n  },\n  \"counts\": {\n    \"commentCount\": null,\n    \"commitCount\": null,\n    \"diffFileCount\": null,\n    \"reviewCount\": null\n  },\n  \"signedImages\": null\n}\n```"
+                }
+            ],
+            "candidateTasks": []
+        }
+    },
+    {
+        "input": {
+            "signalFixture": {
+                "id": "signal_gh_0008",
+                "requestId": "request_signal_gh_0008",
+                "provider": "github",
+                "customer": {
+                    "id": "githubOwner:198646957"
+                },
+                "receivedAt": "2026-01-10T00:07:00.000Z",
+                "canonicalUri": "canonical://cus_test_acme_1/github/pull-request/acme-inc/rocket/123",
+                "canonicalUriData": {
+                    "kind": "github/pull-request",
+                    "owner": "acme-inc",
+                    "repo": "rocket",
+                    "pullNumber": 123,
+                    "provider": "github"
+                },
+                "sender": {
+                    "id": "gh_user_alice",
+                    "isBot": false,
+                    "isCharlie": false,
+                    "username": "alice"
+                },
+                "mentionsCharlie": false,
+                "eventType": "pull_request",
+                "eventAction": "opened"
+            },
+            "routingContent": [
+                {
+                    "type": "text",
+                    "text": "Signal: signal_gh_0008\nEnv: test\nProvider: github\nEvent type: pull_request\nEvent action: opened\n\nwebhook.json:\n```json\n{\n  \"action\": \"opened\",\n  \"pull_request\": {\n    \"number\": 123,\n    \"html_url\": \"https://github.com/acme-inc/rocket/pull/123\",\n    \"body\": \"No wait — I meant focus on the auth flow in https://github.com/acme-inc/rocket/pull/123, not performance.\",\n    \"title\": \"Example PR 123\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_alice\",\n    \"login\": \"alice\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"pull_request\",\n  \"pullRequest\": {\n    \"authorUsername\": \"alice\",\n    \"baseRef\": \"master\",\n    \"headRef\": \"feature\",\n    \"isDraft\": false,\n    \"isMerged\": null,\n    \"labels\": [],\n    \"number\": 123,\n    \"state\": \"open\",\n    \"title\": \"Example PR 123\",\n    \"url\": \"https://github.com/acme-inc/rocket/pull/123\"\n  },\n  \"counts\": {\n    \"commentCount\": null,\n    \"commitCount\": null,\n    \"diffFileCount\": null,\n    \"reviewCount\": null\n  },\n  \"signedImages\": null\n}\n```"
+                }
+            ],
+            "candidateTasks": [
+                {
+                    "id": "tsk_gh_2001",
+                    "rootId": "tsk_gh_2001",
+                    "parentId": null,
+                    "status": "running",
+                    "createdAt": "2026-01-10T00:05:30.000Z",
+                    "signal": {
+                        "id": "signal_gh_0006",
+                        "requestId": "request_signal_gh_0006",
+                        "canonicalUri": "canonical://cus_test_acme_1/github/pull-request/acme-inc/rocket/123"
+                    },
+                    "message": {
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": "Signal: signal_gh_0006\nEnv: test\nProvider: github\nEvent type: pull_request\nEvent action: opened\n\nwebhook.json:\n```json\n{\n  \"action\": \"opened\",\n  \"pull_request\": {\n    \"number\": 123,\n    \"html_url\": \"https://github.com/acme-inc/rocket/pull/123\",\n    \"body\": \"Please review https://github.com/acme-inc/rocket/pull/123 (correctness + tests).\",\n    \"title\": \"Example PR 123\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_octocat\",\n    \"login\": \"octocat\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"pull_request\",\n  \"pullRequest\": {\n    \"authorUsername\": \"octocat\",\n    \"baseRef\": \"master\",\n    \"headRef\": \"feature\",\n    \"isDraft\": false,\n    \"isMerged\": null,\n    \"labels\": [],\n    \"number\": 123,\n    \"state\": \"open\",\n    \"title\": \"Example PR 123\",\n    \"url\": \"https://github.com/acme-inc/rocket/pull/123\"\n  },\n  \"counts\": {\n    \"commentCount\": null,\n    \"commitCount\": null,\n    \"diffFileCount\": null,\n    \"reviewCount\": null\n  },\n  \"signedImages\": null\n}\n```"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "tsk_gh_2002",
+                    "rootId": "tsk_gh_2002",
+                    "parentId": null,
+                    "status": "running",
+                    "createdAt": "2026-01-09T23:59:00.000Z",
+                    "signal": {
+                        "id": "signal_gh_task_2002_source",
+                        "requestId": "request_signal_gh_task_2002_source",
+                        "canonicalUri": "canonical://cus_test_acme_1/github/pull-request/acme-inc/rocket/999"
+                    },
+                    "message": {
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": "Signal: signal_gh_task_2002_source\nEnv: test\nProvider: github\nEvent type: pull_request\nEvent action: opened\n\nwebhook.json:\n```json\n{\n  \"action\": \"opened\",\n  \"pull_request\": {\n    \"number\": 999,\n    \"html_url\": \"https://github.com/acme-inc/rocket/pull/999\",\n    \"body\": \"Please review https://github.com/acme-inc/rocket/pull/999 (unrelated).\",\n    \"title\": \"Example PR 999\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_octocat\",\n    \"login\": \"octocat\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"pull_request\",\n  \"pullRequest\": {\n    \"authorUsername\": \"octocat\",\n    \"baseRef\": \"master\",\n    \"headRef\": \"feature\",\n    \"isDraft\": false,\n    \"isMerged\": null,\n    \"labels\": [],\n    \"number\": 999,\n    \"state\": \"open\",\n    \"title\": \"Example PR 999\",\n    \"url\": \"https://github.com/acme-inc/rocket/pull/999\"\n  },\n  \"counts\": {\n    \"commentCount\": null,\n    \"commitCount\": null,\n    \"diffFileCount\": null,\n    \"reviewCount\": null\n  },\n  \"signedImages\": null\n}\n```"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "input": {
+            "signalFixture": {
+                "id": "signal_gh_0009",
+                "requestId": "request_signal_gh_0009",
+                "provider": "github",
+                "customer": {
+                    "id": "githubOwner:198646957"
+                },
+                "receivedAt": "2026-01-10T00:08:00.000Z",
+                "canonicalUri": "canonical://cus_test_acme_1/github/issue-comment/acme-inc/rocket/7/2002",
+                "canonicalUriData": {
+                    "kind": "github/issue-comment",
+                    "owner": "acme-inc",
+                    "repo": "rocket",
+                    "issueNumber": 7,
+                    "commentId": 2002,
+                    "provider": "github"
+                },
+                "sender": {
+                    "id": "gh_user_bob",
+                    "isBot": false,
+                    "isCharlie": false,
+                    "username": "bob"
+                },
+                "mentionsCharlie": true,
+                "eventType": "issue_comment",
+                "eventAction": "created"
+            },
+            "routingContent": [
+                {
+                    "type": "text",
+                    "text": "Signal: signal_gh_0009\nEnv: test\nProvider: github\nEvent type: issue_comment\nEvent action: created\n\nwebhook.json:\n```json\n{\n  \"action\": \"created\",\n  \"comment\": {\n    \"id\": 2002,\n    \"body\": \"@charlie re-sending in case you missed it: please review https://github.com/acme-inc/rocket/pull/123\",\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/7#issuecomment-2002\",\n    \"user\": {\n      \"id\": \"gh_user_bob\",\n      \"login\": \"bob\",\n      \"type\": \"User\"\n    }\n  },\n  \"issue\": {\n    \"number\": 7,\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/7\",\n    \"title\": \"Example issue 7\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_bob\",\n    \"login\": \"bob\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"issue_comment\",\n  \"issue\": {\n    \"assigneeUsernames\": [],\n    \"authorUsername\": \"bob\",\n    \"labels\": [],\n    \"number\": 7,\n    \"state\": \"open\",\n    \"title\": \"Example issue 7\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/7\"\n  },\n  \"comment\": {\n    \"authorUsername\": \"bob\",\n    \"body\": \"@charlie re-sending in case you missed it: please review https://github.com/acme-inc/rocket/pull/123\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/7#issuecomment-2002\"\n  },\n  \"signedImages\": null\n}\n```"
+                }
+            ],
+            "candidateTasks": [
+                {
+                    "id": "tsk_gh_3001",
+                    "rootId": "tsk_gh_3001",
+                    "parentId": null,
+                    "status": "queued",
+                    "createdAt": "2026-01-10T00:05:10.000Z",
+                    "signal": {
+                        "id": "signal_gh_0005",
+                        "requestId": "request_signal_gh_0005",
+                        "canonicalUri": "canonical://cus_test_acme_1/github/issue-comment/acme-inc/rocket/7/2001"
+                    },
+                    "message": {
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": "Signal: signal_gh_0005\nEnv: test\nProvider: github\nEvent type: issue_comment\nEvent action: created\n\nwebhook.json:\n```json\n{\n  \"action\": \"created\",\n  \"comment\": {\n    \"id\": 2001,\n    \"body\": \"@charlie please review https://github.com/acme-inc/rocket/pull/123\",\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/7#issuecomment-2001\",\n    \"user\": {\n      \"id\": \"gh_user_octocat\",\n      \"login\": \"octocat\",\n      \"type\": \"User\"\n    }\n  },\n  \"issue\": {\n    \"number\": 7,\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/7\",\n    \"title\": \"Example issue 7\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_octocat\",\n    \"login\": \"octocat\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"issue_comment\",\n  \"issue\": {\n    \"assigneeUsernames\": [],\n    \"authorUsername\": \"octocat\",\n    \"labels\": [],\n    \"number\": 7,\n    \"state\": \"open\",\n    \"title\": \"Example issue 7\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/7\"\n  },\n  \"comment\": {\n    \"authorUsername\": \"octocat\",\n    \"body\": \"@charlie please review https://github.com/acme-inc/rocket/pull/123\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/7#issuecomment-2001\"\n  },\n  \"signedImages\": null\n}\n```"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "input": {
+            "signalFixture": {
+                "id": "signal_gh_0011",
+                "requestId": "request_signal_gh_0011",
+                "provider": "github",
+                "customer": {
+                    "id": "githubOwner:198646957"
+                },
+                "receivedAt": "2026-01-10T00:10:00.000Z",
+                "canonicalUri": "canonical://cus_test_acme_1/github/issue-comment/acme-inc/rocket/42/1006",
+                "canonicalUriData": {
+                    "kind": "github/issue-comment",
+                    "owner": "acme-inc",
+                    "repo": "rocket",
+                    "issueNumber": 42,
+                    "commentId": 1006,
+                    "provider": "github"
+                },
+                "sender": {
+                    "id": "gh_user_alice",
+                    "isBot": false,
+                    "isCharlie": false,
+                    "username": "alice"
+                },
+                "mentionsCharlie": true,
+                "eventType": "issue_comment",
+                "eventAction": "created"
+            },
+            "routingContent": [
+                {
+                    "type": "text",
+                    "text": "Signal: signal_gh_0011\nEnv: test\nProvider: github\nEvent type: issue_comment\nEvent action: created\n\nwebhook.json:\n```json\n{\n  \"action\": \"created\",\n  \"comment\": {\n    \"id\": 1006,\n    \"body\": \"@charlie new request: please review https://github.com/acme-inc/rocket/pull/200\\n\\nThis is separate from the earlier CI investigation.\",\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/42#issuecomment-1006\",\n    \"user\": {\n      \"id\": \"gh_user_alice\",\n      \"login\": \"alice\",\n      \"type\": \"User\"\n    }\n  },\n  \"issue\": {\n    \"number\": 42,\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/42\",\n    \"title\": \"Example issue 42\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_alice\",\n    \"login\": \"alice\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"issue_comment\",\n  \"issue\": {\n    \"assigneeUsernames\": [],\n    \"authorUsername\": \"alice\",\n    \"labels\": [],\n    \"number\": 42,\n    \"state\": \"open\",\n    \"title\": \"Example issue 42\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/42\"\n  },\n  \"comment\": {\n    \"authorUsername\": \"alice\",\n    \"body\": \"@charlie new request: please review https://github.com/acme-inc/rocket/pull/200\\n\\nThis is separate from the earlier CI investigation.\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/42#issuecomment-1006\"\n  },\n  \"signedImages\": null\n}\n```"
+                }
+            ],
+            "candidateTasks": [
+                {
+                    "id": "tsk_gh_4001",
+                    "rootId": "tsk_gh_4001",
+                    "parentId": null,
+                    "status": "running",
+                    "createdAt": "2026-01-10T00:00:10.000Z",
+                    "signal": {
+                        "id": "signal_gh_task_4001_source",
+                        "requestId": "request_signal_gh_task_4001_source",
+                        "canonicalUri": "canonical://cus_test_acme_1/github/issue-comment/acme-inc/rocket/42/1000"
+                    },
+                    "message": {
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": "Signal: signal_gh_task_4001_source\nEnv: test\nProvider: github\nEvent type: issue_comment\nEvent action: created\n\nwebhook.json:\n```json\n{\n  \"action\": \"created\",\n  \"comment\": {\n    \"id\": 1000,\n    \"body\": \"@charlie please investigate flaky CI in https://github.com/acme-inc/rocket/issues/42\",\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/42#issuecomment-1000\",\n    \"user\": {\n      \"id\": \"gh_user_octocat\",\n      \"login\": \"octocat\",\n      \"type\": \"User\"\n    }\n  },\n  \"issue\": {\n    \"number\": 42,\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/42\",\n    \"title\": \"Example issue 42\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_octocat\",\n    \"login\": \"octocat\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"issue_comment\",\n  \"issue\": {\n    \"assigneeUsernames\": [],\n    \"authorUsername\": \"octocat\",\n    \"labels\": [],\n    \"number\": 42,\n    \"state\": \"open\",\n    \"title\": \"Example issue 42\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/42\"\n  },\n  \"comment\": {\n    \"authorUsername\": \"octocat\",\n    \"body\": \"@charlie please investigate flaky CI in https://github.com/acme-inc/rocket/issues/42\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/42#issuecomment-1000\"\n  },\n  \"signedImages\": null\n}\n```"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "input": {
+            "signalFixture": {
+                "id": "signal_gh_0012",
+                "requestId": "request_signal_gh_0012",
+                "provider": "github",
+                "customer": {
+                    "id": "githubOwner:198646957"
+                },
+                "receivedAt": "2026-01-10T00:11:00.000Z",
+                "canonicalUri": "canonical://cus_test_acme_1/github/pull-request/acme-inc/rocket/124",
+                "canonicalUriData": {
+                    "kind": "github/pull-request",
+                    "owner": "acme-inc",
+                    "repo": "rocket",
+                    "pullNumber": 124,
+                    "provider": "github"
+                },
+                "sender": {
+                    "id": "gh_user_alice",
+                    "isBot": false,
+                    "isCharlie": false,
+                    "username": "alice"
+                },
+                "mentionsCharlie": true,
+                "eventType": "pull_request",
+                "eventAction": "opened"
+            },
+            "routingContent": [
+                {
+                    "type": "text",
+                    "text": "Signal: signal_gh_0012\nEnv: test\nProvider: github\nEvent type: pull_request\nEvent action: opened\n\nwebhook.json:\n```json\n{\n  \"action\": \"opened\",\n  \"pull_request\": {\n    \"number\": 124,\n    \"html_url\": \"https://github.com/acme-inc/rocket/pull/124\",\n    \"body\": \"@charlie please review https://github.com/acme-inc/rocket/pull/124\\n\\n(Heads up: similar to the PR you just reviewed, but a different thread.)\",\n    \"title\": \"Example PR 124\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_alice\",\n    \"login\": \"alice\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"pull_request\",\n  \"pullRequest\": {\n    \"authorUsername\": \"alice\",\n    \"baseRef\": \"master\",\n    \"headRef\": \"feature\",\n    \"isDraft\": false,\n    \"isMerged\": null,\n    \"labels\": [],\n    \"number\": 124,\n    \"state\": \"open\",\n    \"title\": \"Example PR 124\",\n    \"url\": \"https://github.com/acme-inc/rocket/pull/124\"\n  },\n  \"counts\": {\n    \"commentCount\": null,\n    \"commitCount\": null,\n    \"diffFileCount\": null,\n    \"reviewCount\": null\n  },\n  \"signedImages\": null\n}\n```"
+                }
+            ],
+            "candidateTasks": [
+                {
+                    "id": "tsk_gh_5001",
+                    "rootId": "tsk_gh_5001",
+                    "parentId": null,
+                    "status": "running",
+                    "createdAt": "2026-01-10T00:05:00.000Z",
+                    "signal": {
+                        "id": "signal_gh_task_5001_source",
+                        "requestId": "request_signal_gh_task_5001_source",
+                        "canonicalUri": "canonical://cus_test_acme_1/github/pull-request/acme-inc/rocket/123"
+                    },
+                    "message": {
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": "Signal: signal_gh_task_5001_source\nEnv: test\nProvider: github\nEvent type: pull_request\nEvent action: opened\n\nwebhook.json:\n```json\n{\n  \"action\": \"opened\",\n  \"pull_request\": {\n    \"number\": 123,\n    \"html_url\": \"https://github.com/acme-inc/rocket/pull/123\",\n    \"body\": \"@charlie please review https://github.com/acme-inc/rocket/pull/123\\n\\nTopic: auth flow.\",\n    \"title\": \"Example PR 123\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_octocat\",\n    \"login\": \"octocat\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"pull_request\",\n  \"pullRequest\": {\n    \"authorUsername\": \"octocat\",\n    \"baseRef\": \"master\",\n    \"headRef\": \"feature\",\n    \"isDraft\": false,\n    \"isMerged\": null,\n    \"labels\": [],\n    \"number\": 123,\n    \"state\": \"open\",\n    \"title\": \"Example PR 123\",\n    \"url\": \"https://github.com/acme-inc/rocket/pull/123\"\n  },\n  \"counts\": {\n    \"commentCount\": null,\n    \"commitCount\": null,\n    \"diffFileCount\": null,\n    \"reviewCount\": null\n  },\n  \"signedImages\": null\n}\n```"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "input": {
+            "signalFixture": {
+                "id": "signal_gh_0013",
+                "requestId": "request_signal_gh_0013",
+                "provider": "github",
+                "customer": {
+                    "id": "githubOwner:198646957"
+                },
+                "receivedAt": "2026-01-10T00:12:00.000Z",
+                "canonicalUri": "canonical://cus_test_acme_1/github/issue-comment/acme-inc/rocket/99/9001",
+                "canonicalUriData": {
+                    "kind": "github/issue-comment",
+                    "owner": "acme-inc",
+                    "repo": "rocket",
+                    "issueNumber": 99,
+                    "commentId": 9001,
+                    "provider": "github"
+                },
+                "sender": {
+                    "id": "gh_user_carol",
+                    "isBot": false,
+                    "isCharlie": false,
+                    "username": "carol"
+                },
+                "mentionsCharlie": true,
+                "eventType": "issue_comment",
+                "eventAction": "created"
+            },
+            "routingContent": [
+                {
+                    "type": "text",
+                    "text": "Signal: signal_gh_0013\nEnv: test\nProvider: github\nEvent type: issue_comment\nEvent action: created\n\nwebhook.json:\n```json\n{\n  \"action\": \"created\",\n  \"comment\": {\n    \"id\": 9001,\n    \"body\": \"@charlie please take a look. This is about auth + tests.\",\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/99#issuecomment-9001\",\n    \"user\": {\n      \"id\": \"gh_user_carol\",\n      \"login\": \"carol\",\n      \"type\": \"User\"\n    }\n  },\n  \"issue\": {\n    \"number\": 99,\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/99\",\n    \"title\": \"Example issue 99\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_carol\",\n    \"login\": \"carol\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"issue_comment\",\n  \"issue\": {\n    \"assigneeUsernames\": [],\n    \"authorUsername\": \"carol\",\n    \"labels\": [],\n    \"number\": 99,\n    \"state\": \"open\",\n    \"title\": \"Example issue 99\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/99\"\n  },\n  \"comment\": {\n    \"authorUsername\": \"carol\",\n    \"body\": \"@charlie please take a look. This is about auth + tests.\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/99#issuecomment-9001\"\n  },\n  \"signedImages\": null\n}\n```"
+                }
+            ],
+            "candidateTasks": [
+                {
+                    "id": "tsk_gh_6001",
+                    "rootId": "tsk_gh_6001",
+                    "parentId": null,
+                    "status": "running",
+                    "createdAt": "2026-01-10T00:00:00.000Z",
+                    "signal": {
+                        "id": "signal_gh_task_6001_source",
+                        "requestId": "request_signal_gh_task_6001_source",
+                        "canonicalUri": "canonical://cus_test_acme_1/github/pull-request/acme-inc/rocket/300"
+                    },
+                    "message": {
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": "Signal: signal_gh_task_6001_source\nEnv: test\nProvider: github\nEvent type: pull_request\nEvent action: opened\n\nwebhook.json:\n```json\n{\n  \"action\": \"opened\",\n  \"pull_request\": {\n    \"number\": 300,\n    \"html_url\": \"https://github.com/acme-inc/rocket/pull/300\",\n    \"body\": \"@charlie please review https://github.com/acme-inc/rocket/pull/300 (auth + tests).\",\n    \"title\": \"Example PR 300\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_octocat\",\n    \"login\": \"octocat\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"pull_request\",\n  \"pullRequest\": {\n    \"authorUsername\": \"octocat\",\n    \"baseRef\": \"master\",\n    \"headRef\": \"feature\",\n    \"isDraft\": false,\n    \"isMerged\": null,\n    \"labels\": [],\n    \"number\": 300,\n    \"state\": \"open\",\n    \"title\": \"Example PR 300\",\n    \"url\": \"https://github.com/acme-inc/rocket/pull/300\"\n  },\n  \"counts\": {\n    \"commentCount\": null,\n    \"commitCount\": null,\n    \"diffFileCount\": null,\n    \"reviewCount\": null\n  },\n  \"signedImages\": null\n}\n```"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "tsk_gh_6002",
+                    "rootId": "tsk_gh_6002",
+                    "parentId": null,
+                    "status": "running",
+                    "createdAt": "2026-01-10T00:01:00.000Z",
+                    "signal": {
+                        "id": "signal_gh_task_6002_source",
+                        "requestId": "request_signal_gh_task_6002_source",
+                        "canonicalUri": "canonical://cus_test_acme_1/github/pull-request/acme-inc/rocket/301"
+                    },
+                    "message": {
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": "Signal: signal_gh_task_6002_source\nEnv: test\nProvider: github\nEvent type: pull_request\nEvent action: opened\n\nwebhook.json:\n```json\n{\n  \"action\": \"opened\",\n  \"pull_request\": {\n    \"number\": 301,\n    \"html_url\": \"https://github.com/acme-inc/rocket/pull/301\",\n    \"body\": \"@charlie please review https://github.com/acme-inc/rocket/pull/301 (auth + tests).\",\n    \"title\": \"Example PR 301\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_octocat\",\n    \"login\": \"octocat\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"pull_request\",\n  \"pullRequest\": {\n    \"authorUsername\": \"octocat\",\n    \"baseRef\": \"master\",\n    \"headRef\": \"feature\",\n    \"isDraft\": false,\n    \"isMerged\": null,\n    \"labels\": [],\n    \"number\": 301,\n    \"state\": \"open\",\n    \"title\": \"Example PR 301\",\n    \"url\": \"https://github.com/acme-inc/rocket/pull/301\"\n  },\n  \"counts\": {\n    \"commentCount\": null,\n    \"commitCount\": null,\n    \"diffFileCount\": null,\n    \"reviewCount\": null\n  },\n  \"signedImages\": null\n}\n```"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "input": {
+            "signalFixture": {
+                "id": "signal_gh_0015",
+                "requestId": "request_signal_gh_0015",
+                "provider": "github",
+                "customer": {
+                    "id": "githubOwner:198646957"
+                },
+                "receivedAt": "2026-01-10T00:14:00.000Z",
+                "canonicalUri": "canonical://cus_test_acme_1/github/issue-comment/acme-inc/rocket/7/2003",
+                "canonicalUriData": {
+                    "kind": "github/issue-comment",
+                    "owner": "acme-inc",
+                    "repo": "rocket",
+                    "issueNumber": 7,
+                    "commentId": 2003,
+                    "provider": "github"
+                },
+                "sender": {
+                    "id": "gh_user_bob",
+                    "isBot": false,
+                    "isCharlie": false,
+                    "username": "bob"
+                },
+                "mentionsCharlie": true,
+                "eventType": "issue_comment",
+                "eventAction": "created"
+            },
+            "routingContent": [
+                {
+                    "type": "text",
+                    "text": "Signal: signal_gh_0015\nEnv: test\nProvider: github\nEvent type: issue_comment\nEvent action: created\n\nwebhook.json:\n```json\n{\n  \"action\": \"created\",\n  \"comment\": {\n    \"id\": 2003,\n    \"body\": \"@charlie can you re-tag this issue and a few others into a new labeling scheme? This is separate from the PR-opening work.\",\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/7#issuecomment-2003\",\n    \"user\": {\n      \"id\": \"gh_user_bob\",\n      \"login\": \"bob\",\n      \"type\": \"User\"\n    }\n  },\n  \"issue\": {\n    \"number\": 7,\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/7\",\n    \"title\": \"Example issue 7\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_bob\",\n    \"login\": \"bob\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"issue_comment\",\n  \"issue\": {\n    \"assigneeUsernames\": [],\n    \"authorUsername\": \"bob\",\n    \"labels\": [],\n    \"number\": 7,\n    \"state\": \"open\",\n    \"title\": \"Example issue 7\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/7\"\n  },\n  \"comment\": {\n    \"authorUsername\": \"bob\",\n    \"body\": \"@charlie can you re-tag this issue and a few others into a new labeling scheme? This is separate from the PR-opening work.\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/7#issuecomment-2003\"\n  },\n  \"signedImages\": null\n}\n```"
+                }
+            ],
+            "candidateTasks": [
+                {
+                    "id": "tsk_gh_8001",
+                    "rootId": "tsk_gh_8001",
+                    "parentId": null,
+                    "status": "running",
+                    "createdAt": "2026-01-10T00:04:30.000Z",
+                    "signal": {
+                        "id": "signal_gh_task_8001_source",
+                        "requestId": "request_signal_gh_task_8001_source",
+                        "canonicalUri": "canonical://cus_test_acme_1/github/issue-comment/acme-inc/rocket/7/2001"
+                    },
+                    "message": {
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": "Signal: signal_gh_task_8001_source\nEnv: test\nProvider: github\nEvent type: issue_comment\nEvent action: created\n\nwebhook.json:\n```json\n{\n  \"action\": \"created\",\n  \"comment\": {\n    \"id\": 2001,\n    \"body\": \"@charlie please open a PR to fix issue #7.\",\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/7#issuecomment-2001\",\n    \"user\": {\n      \"id\": \"gh_user_octocat\",\n      \"login\": \"octocat\",\n      \"type\": \"User\"\n    }\n  },\n  \"issue\": {\n    \"number\": 7,\n    \"html_url\": \"https://github.com/acme-inc/rocket/issues/7\",\n    \"title\": \"Example issue 7\"\n  },\n  \"repository\": {\n    \"full_name\": \"acme-inc/rocket\",\n    \"html_url\": \"https://github.com/acme-inc/rocket\",\n    \"name\": \"rocket\",\n    \"owner\": {\n      \"login\": \"acme-inc\"\n    }\n  },\n  \"sender\": {\n    \"id\": \"gh_user_octocat\",\n    \"login\": \"octocat\",\n    \"type\": \"User\"\n  }\n}\n```\n\nevent-meta.json:\n```json\n{\n  \"schemaVersion\": 2,\n  \"type\": \"issue_comment\",\n  \"issue\": {\n    \"assigneeUsernames\": [],\n    \"authorUsername\": \"octocat\",\n    \"labels\": [],\n    \"number\": 7,\n    \"state\": \"open\",\n    \"title\": \"Example issue 7\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/7\"\n  },\n  \"comment\": {\n    \"authorUsername\": \"octocat\",\n    \"body\": \"@charlie please open a PR to fix issue #7.\",\n    \"url\": \"https://github.com/acme-inc/rocket/issues/7#issuecomment-2001\"\n  },\n  \"signedImages\": null\n}\n```"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+]
