@@ -1,0 +1,63 @@
+# Project TODOs: Goal-Oriented Agent Orchestrator
+
+This document outlines the initial tasks required to build the Agent Orchestrator as described in the architecture design. These items are designed to map roughly onto issue tracker items.
+
+## Phase 1: Project Setup & Foundation
+
+- [x] Choose a tech stack (e.g., language, CLI framework)
+- [x] Set up the development environment (linting, testing framework, formatting)
+- [x] Initialize Git repository structure and define branching strategy
+- [x] Set up CI/CD pipeline basics (e.g., running tests on PR)
+
+## Phase 2: Core System Design
+
+- [ ] Define the core system interfaces and abstractions
+- [ ] 🛑 STOP AND SYNC: Review Phase 2 with user
+
+## Phase 3: Layer 1 - Deterministic Triage (The Bouncer)
+
+- [ ] Define webhook event schemas (e.g., GitHub issue comments, PR reviews)
+- [ ] Create a CLI interface to accept incoming webhook payloads (via file or stdin)
+- [ ] Implement fast, non-LLM heuristic checks (authorization, bot-mention verification)
+- [ ] Implement noise and loop filtering (drop known bot-to-bot loop patterns)
+- [ ] Write unit tests for Layer 1 filtering logic
+- [ ] 🛑 STOP AND SYNC: Review Phase 3 with user
+
+## Phase 4: Layer 2 - State Mapping (The Retriever)
+
+- [ ] Define data models for incoming messages, focusing on the `candidateTasks` field
+- [ ] Implement logic to extract `candidateTasks` from the webhook payload to determine the active state
+- [ ] Implement evaluation logic to map the incoming signal to the provided `candidateTasks`
+- [ ] Write tests to verify state mapping and extraction accuracy
+- [ ] 🛑 STOP AND SYNC: Review Phase 4 with user
+
+## Phase 5: Layer 3 - The LLM Router (The Brain)
+
+- [ ] Define the strict JSON schema for the LLM output (as specified in the design doc)
+- [ ] Integrate with an LLM provider (e.g., OpenAI, Anthropic, Gemini)
+- [ ] Design and implement the Chain-of-Thought prompting strategy based on the routing decision matrix
+- [ ] Implement logic to perform the LLM call, parse the JSON, and validate the decision contract
+- [ ] Create unit tests for Layer 3's prompt generation and response parsing
+- [ ] 🛑 STOP AND SYNC: Review Phase 5 with user
+
+## Phase 6: Antifragility - Debouncing & Synthesis
+
+- [ ] Implement a temporal windowing/debouncing mechanism for incoming webhooks on the same issue
+- [ ] Create the logic to bundle rapidly-fired comments and synthesize them into a single "goal delta"
+- [ ] Test the debouncing behavior to ensure it prevents duplicate agent notifications
+- [ ] 🛑 STOP AND SYNC: Review Phase 6 with user
+
+## Phase 7: Action Execution & Dispatch
+
+- [ ] Implement the `DROP` action handler (logging and observability)
+- [ ] Implement the `NOTIFY_EXISTING` action handler (appending the signal/delta to an active agent's context)
+- [ ] Implement the `NEW_TASK` action handler (queueing a new environment/agent to be spawned)
+- [ ] 🛑 STOP AND SYNC: Review Phase 7 with user
+
+## Phase 8: Rigorous Evaluation & Testing
+
+- [ ] Build evaluation dataset: Category A (State Collisions & Boundaries)
+- [ ] Build evaluation dataset: Category B (Volatility & Input Synthesis)
+- [ ] Build evaluation dataset: Category C (Security, Safety & Prompt Injection)
+- [ ] Implement an automated evaluation runner to test the orchestrator's routing decisions against the datasets
+- [ ] 🛑 STOP AND SYNC: Review Phase 8 with user
