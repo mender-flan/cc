@@ -2,6 +2,8 @@
 
 This document outlines the initial tasks required to build the Agent Orchestrator as described in the architecture design. These items are designed to map roughly onto issue tracker items.
 
+**IMPORTANT WORKFLOW RULE**: Before beginning ANY new phase, you must create and checkout a new git branch for that phase (e.g., `git checkout -b phase-2-core-design`).
+
 ## Phase 1: Project Setup & Foundation
 
 - [x] Choose a tech stack (e.g., language, CLI framework)
