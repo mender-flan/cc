@@ -6,6 +6,7 @@ from charlie_challenge.interfaces import (
     RouterLayer,
     DispatcherLayer,
 )
+from charlie_challenge.debouncer import Debouncer
 
 logger = logging.getLogger(__name__)
 
@@ -21,6 +22,7 @@ class OrchestratorApp:
     retriever_layer: RetrieverLayer
     router_layer: RouterLayer
     dispatcher: DispatcherLayer
+    debouncer: Debouncer
 
     def __init__(
         self,
@@ -28,11 +30,47 @@ class OrchestratorApp:
         retriever_layer: RetrieverLayer,
         router_layer: RouterLayer,
         dispatcher: DispatcherLayer,
+        debouncer: Debouncer | None = None,
     ) -> None:
         self.triage_layer = triage_layer
         self.retriever_layer = retriever_layer
         self.router_layer = router_layer
         self.dispatcher = dispatcher
+        self.debouncer = debouncer or Debouncer()
+
+    def enqueue_webhook(self, payload: WebhookPayload) -> None:
+        """
+        Entrypoint for the API layer: adds the webhook to the internal
+        debouncer queue instead of processing it immediately.
+        """
+        logger.info(f"Queuing payload from {payload.sender} via {payload.source_type}")
+        self.debouncer.add(payload)
+
+    def process_queue(self) -> dict[str, DispatchResult | None]:
+        """
+        Simulates a background CRON job or delayed task runner.
+        Flushes the debouncer queue to yield synthesized payloads,
+        then runs them through the formal input pipeline.
+        Returns a map of target group ID to DispatchResult (if any).
+        """
+        results: dict[str, DispatchResult | None] = {}
+
+        # Flush all queued payloads safely
+        synthesized_payloads = self.debouncer.flush_all()
+
+        for payload in synthesized_payloads:
+            logger.info(
+                f"Processing synthesized payload batch (sender: {payload.sender})"
+            )
+
+            # Use the normal pipeline on the combined chunk
+            result = self.process_webhook(payload)
+
+            # The payload.sender acts as the group id in the debouncer POC
+            group_key = f"{payload.source_type}_{payload.sender}"
+            results[group_key] = result
+
+        return results
 
     def process_webhook(self, payload: WebhookPayload) -> DispatchResult | None:
         """

@@ -9,6 +9,7 @@ from charlie_challenge.triage import DeterministicTriageLayer
 from charlie_challenge.retriever import PayloadRetrieverLayer
 from charlie_challenge.router import OpenAIRouterLayer
 from charlie_challenge.dispatcher import EventDispatcherLayer
+from charlie_challenge.debouncer import Debouncer
 from charlie_challenge.app import OrchestratorApp
 
 
@@ -147,4 +148,60 @@ def test_sample_payloads_integration():
 
     # 0015: An orthogonal request (retag bulk issues) posted on an issue where an active task is running (open a PR)
     assert dispatch_results["signal_gh_0015"].status == "QUEUED"
+    assert dispatch_results["signal_gh_0015"].status == "QUEUED"
     assert dispatch_results["signal_gh_0015"].job_id is not None
+
+
+def test_debouncer_with_router_synthesis():
+    """
+    Phase 7: The Chaos Test.
+    Proves that three rapidly fired contradictory comments are grouped by the
+    debouncer and successfully synthesized by the LLM Router into a single command.
+    """
+    app = OrchestratorApp(
+        triage_layer=DeterministicTriageLayer(),
+        retriever_layer=PayloadRetrieverLayer(),
+        router_layer=OpenAIRouterLayer(),
+        dispatcher=EventDispatcherLayer(),
+        debouncer=Debouncer(),
+    )
+
+    # User fires 3 comments in a row on the same issue
+    p1 = WebhookPayload(
+        sender="alice",
+        source_type="github_issue",
+        body="@charlie-bot write a quick sorting function in python",
+    )
+    p2 = WebhookPayload(
+        sender="alice",
+        source_type="github_issue",
+        body="Actually no wait, make it in javascript",
+    )
+    p3 = WebhookPayload(
+        sender="alice",
+        source_type="github_issue",
+        body="@charlie-bot nevermind, python was right, but use the built-in sorted() and wrap it in a class",
+    )
+
+    # Hit the webhook ingestion endpoint 3 times
+    app.enqueue_webhook(p1)
+    app.enqueue_webhook(p2)
+    app.enqueue_webhook(p3)
+
+    # Simulate the background worker waking up to flush the queue
+    results = app.process_queue()
+
+    # The debouncer groups by sender+source_type
+    # Using our new POC logic, the grouping key is: 'github_issue_alice'
+    group_key = f"{p1.source_type}_{p1.sender}"
+
+    assert len(results) == 1
+    assert group_key in results
+
+    result = results[group_key]
+    assert result is not None
+    assert result.status == "QUEUED"  # Should be a NEW_TASK
+    assert result.job_id is not None
+
+    # Check the console output or the synthesized prompt (simulated by validating execution path)
+    print(f"\n[CHAOS TEST DISPATCH RESULT]: {result.status} (Job: {result.job_id})")

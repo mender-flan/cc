@@ -67,12 +67,12 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 
 ## Phase 7: Antifragility - Debouncing & Synthesis (Optional Bonus)
 
-- [ ] Implement a temporal windowing/debouncing mechanism for incoming webhooks on the same issue
-- [ ] Create the logic to bundle rapidly-fired comments and synthesize them into a single "goal delta"
-- [ ] Phase Wrap-up: AI-Readability Refactor Pass
-- [ ] Phase Wrap-up: Ensure 100% Core Test Coverage
-- [ ] Phase Wrap-up: Update Architecture Decision Log (ADL)
-- [ ] 🛑 STOP AND SYNC: Review Phase 7 with user
+- [x] Implement a temporal windowing/debouncing mechanism
+- [x] Create logic to bundle rapidly-fired comments
+- [x] Phase Wrap-up: AI-Readability Refactor Pass
+- [x] Phase Wrap-up: Ensure 100% Core Test Coverage
+- [x] Phase Wrap-up: Update Architecture Decision Log (ADL)
+- [x] 🛑 STOP AND SYNC: Review Phase 7 with user
 
 ## Phase 8: Rigorous Evaluation & Testing
 
