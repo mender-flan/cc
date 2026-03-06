@@ -86,10 +86,11 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 
 ## Phase 9: Architecture and Code Review
 
-- [ ] Perform comprehensive review of the system architecture against the design doc
-- [ ] Conduct code review for best practices, readability, types, and performance
-- [ ] Identify and resolve any technical debt or architectural smells
-- [ ] Update ADL and overall project documentation with final insights
+- [x] Perform comprehensive review of the system architecture against the design doc
+- [x] Conduct code review for best practices, readability, types, and performance
+- [x] Identify and resolve any technical debt or architectural smells
+- [x] Conduct a simulated Red-Team Evaluation against the LLM router
+- [x] Update ADL and overall project documentation with final insights
 - [ ] 🛑 STOP AND SYNC: Review Phase 9 with user
 
 ## Phase 10: Rigorous Evaluation (Automated Evals)

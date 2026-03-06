@@ -141,3 +141,15 @@ Implemented `DeterministicTriageLayer` with four strict rules evaluated sequenti
 
 * **Positive:** Guaranteed zero LLM spend on noise. Simple to test. Extensible rule chain.
 * **Negative:** Triage is extremely rigid. A user misspelling `@charlie-bot` will be dropped silently without any LLM fallback attempt.
+
+---
+
+## Phase 9: Architecture and Security Review Insights
+
+**Context:** Over the course of the POC, we built a fully deterministically routed framework backed by OpenAI's structured outputs.
+**Decision:** We conducted a final codebase review and Red-Team adversarial test suite (`test_red_team.py`).
+**Rationale:** It is crucial to document the known security boundaries and future scaling bottlenecks before concluding the POC.
+
+1. **Adversarial Resilience (Prompt Injection):** The current `OpenAIRouterLayer` leverages the beta `client.beta.chat.completions.parse` with a Pydantic `RoutingDecision` model. Because the schema is strictly enforced down to the OpenAI tokenizer, the system is mathematically immune to classic prompt injections that attempt to force the bot to execute bash ("rm -rf /") or output its system prompt. Any unrecognized intent is just safely classified into `action: NEW_TASK` or `action: DROP`.
+2. **Debouncer Scalability Risk:** The `Debouncer` class built in Phase 7 uses an in-memory `dict`. For a single-process deployment, this is fine. If the POC scales to a multi-instance Kubernetes deployment, webhooks for the same PR might hit different pods, preventing debouncing. Future work should abstract `Debouncer`'s storage to use a distributed cache like Redis (`SETEX`, `APPEND`).
+3. **LLM Vendor Lock-in:** The system is currently deeply coupled to OpenAI's structured outputs SDK. If we migrate to Anthropic/Claude, we will need to rewrite the prompt to use XML schema definitions or standard JSON repair loops, which may reduce reliability compared to the current mathematical assurance.
