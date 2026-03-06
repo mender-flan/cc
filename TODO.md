@@ -23,6 +23,9 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 - [ ] Implement fast, non-LLM heuristic checks (authorization, bot-mention verification)
 - [ ] Implement noise and loop filtering (drop known bot-to-bot loop patterns)
 - [ ] Write unit tests for Layer 1 filtering logic
+- [ ] Phase Wrap-up: AI-Readability Refactor Pass (Comments & Doc pointers)
+- [ ] Phase Wrap-up: Ensure 100% Core Test Coverage
+- [ ] Phase Wrap-up: Update Architecture Decision Log (ADL)
 - [ ] 🛑 STOP AND SYNC: Review Phase 3 with user
 
 ## Phase 4: Layer 2 - State Mapping (The Retriever)
@@ -31,6 +34,9 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 - [ ] Implement logic to extract `candidateTasks` from the webhook payload to determine the active state
 - [ ] Implement evaluation logic to map the incoming signal to the provided `candidateTasks`
 - [ ] Write tests to verify state mapping and extraction accuracy
+- [ ] Phase Wrap-up: AI-Readability Refactor Pass
+- [ ] Phase Wrap-up: Ensure 100% Core Test Coverage
+- [ ] Phase Wrap-up: Update Architecture Decision Log (ADL)
 - [ ] 🛑 STOP AND SYNC: Review Phase 4 with user
 
 ## Phase 5: Layer 3 - The LLM Router (The Brain)
@@ -40,6 +46,9 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 - [ ] Design and implement the Chain-of-Thought prompting strategy based on the routing decision matrix
 - [ ] Implement logic to perform the LLM call, parse the JSON, and validate the decision contract
 - [ ] Create unit tests for Layer 3's prompt generation and response parsing
+- [ ] Phase Wrap-up: AI-Readability Refactor Pass
+- [ ] Phase Wrap-up: Ensure 100% Core Test Coverage
+- [ ] Phase Wrap-up: Update Architecture Decision Log (ADL)
 - [ ] 🛑 STOP AND SYNC: Review Phase 5 with user
 
 ## Phase 6: Antifragility - Debouncing & Synthesis
@@ -47,6 +56,9 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 - [ ] Implement a temporal windowing/debouncing mechanism for incoming webhooks on the same issue
 - [ ] Create the logic to bundle rapidly-fired comments and synthesize them into a single "goal delta"
 - [ ] Test the debouncing behavior to ensure it prevents duplicate agent notifications
+- [ ] Phase Wrap-up: AI-Readability Refactor Pass
+- [ ] Phase Wrap-up: Ensure 100% Core Test Coverage
+- [ ] Phase Wrap-up: Update Architecture Decision Log (ADL)
 - [ ] 🛑 STOP AND SYNC: Review Phase 6 with user
 
 ## Phase 7: Action Execution & Dispatch
@@ -54,6 +66,9 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 - [ ] Implement the `DROP` action handler (logging and observability)
 - [ ] Implement the `NOTIFY_EXISTING` action handler (appending the signal/delta to an active agent's context)
 - [ ] Implement the `NEW_TASK` action handler (queueing a new environment/agent to be spawned)
+- [ ] Phase Wrap-up: AI-Readability Refactor Pass
+- [ ] Phase Wrap-up: Ensure 100% Core Test Coverage
+- [ ] Phase Wrap-up: Update Architecture Decision Log (ADL)
 - [ ] 🛑 STOP AND SYNC: Review Phase 7 with user
 
 ## Phase 8: Rigorous Evaluation & Testing
@@ -62,4 +77,7 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 - [ ] Build evaluation dataset: Category B (Volatility & Input Synthesis)
 - [ ] Build evaluation dataset: Category C (Security, Safety & Prompt Injection)
 - [ ] Implement an automated evaluation runner to test the orchestrator's routing decisions against the datasets
+- [ ] Phase Wrap-up: AI-Readability Refactor Pass
+- [ ] Phase Wrap-up: Ensure 100% Core Test Coverage
+- [ ] Phase Wrap-up: Update Architecture Decision Log (ADL)
 - [ ] 🛑 STOP AND SYNC: Review Phase 8 with user

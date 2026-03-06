@@ -9,6 +9,7 @@ We will maintain detailed logs in this folder for significant decisions.
 | ID | Title | Date | Status |
 |----|-------|------|--------|
 | 001 | [Initial Tech Stack and POC Scope](#001-initial-tech-stack-and-poc-scope) | 2026-03-05 | Accepted |
+| 002 | [Core System Interface Design](#002-core-system-interface-design) | 2026-03-06 | Accepted |
 
 ---
 
@@ -34,3 +35,26 @@ We need to build a Proof of Concept (POC) for the Agent Orchestrator to validate
 
 * **Positive:** Rapid iteration, low infrastructure cost for local testing, strict static typing (basedpyright) catches errors early, `uv` offers extremely fast environment setup.
 * **Negative:** Eventually, we will need to rewrite the interface to handle live HTTP webhooks (FastAPI/Express) when moving beyond the POC.
+
+---
+
+## 002: Core System Interface Design
+
+* **Date:** 2026-03-06
+* **Status:** Accepted
+
+### Context
+
+We needed to define the fundamental abstract contracts (Interfaces) and data structures (`models.py`) that stitch the Orchestrator together, while ensuring future AI agents can easily parse and understand the code.
+
+### Decision
+
+1. **Structural Typing:** Used Python `Protocol` instead of inheritance (`ABC`) to define layer boundaries (Triage, Retriever, Router, Dispatcher). This maximizes flexibility without forcing tight coupling.
+2. **Pydantic Validation:** All data boundaries (`WebhookPayload`, `CandidateTask`, `RoutingDecision`) are strictly validated via Pydantic up front.
+3. **Layer 1 Early-Exit (Drop Fast-Path):** Non-actionable signals caught by the Triage layer return `None` immediately, bypassing the `ActionDispatcher` entirely. Note: This technically differs from the original design doc (which implied the dispatcher handles `DROP`), but it significantly reduces latency and complexity overhead for obvious noise/loop events.
+4. **AI-Targeted Documentation:** Source code explicitly references sections of `docs/initial_design_doc.md` via comments where architectural constraints apply.
+
+### Consequences
+
+* **Positive:** Complete decoupling allows arbitrary mock implementations, achieving 100% test coverage easily. AI agents map the code back to theory seamlessly. Fast-pathing Layer 1 prevents unnecessary dispatcher logic.
+* **Negative:** The Action Dispatcher is not a true single-sink for all logging; Layer 1 drops must handle their own internal logging, distributing observability across the layers slightly.
