@@ -1,3 +1,4 @@
+<!-- markdownlint-disable MD024 MD060 -->
 # Architecture Decision Log (ADL)
 
 This document tracks all significant architectural, design, and technical decisions made during the development of the Goal-Oriented Agent Orchestrator.
@@ -10,6 +11,7 @@ We will maintain detailed logs in this folder for significant decisions.
 |----|-------|------|--------|
 | 001 | [Initial Tech Stack and POC Scope](#001-initial-tech-stack-and-poc-scope) | 2026-03-05 | Accepted |
 | 002 | [Core System Interface Design](#002-core-system-interface-design) | 2026-03-06 | Accepted |
+| 003 | [Deterministic Triage Ruleset](#003-deterministic-triage-ruleset) | 2026-03-06 | Accepted |
 
 ---
 
@@ -58,3 +60,28 @@ We needed to define the fundamental abstract contracts (Interfaces) and data str
 
 * **Positive:** Complete decoupling allows arbitrary mock implementations, achieving 100% test coverage easily. AI agents map the code back to theory seamlessly. Fast-pathing Layer 1 prevents unnecessary dispatcher logic.
 * **Negative:** The Action Dispatcher is not a true single-sink for all logging; Layer 1 drops must handle their own internal logging, distributing observability across the layers slightly.
+
+---
+
+## 003: Deterministic Triage Ruleset
+
+* **Date:** 2026-03-06
+* **Status:** Accepted
+
+### Context
+
+We needed to implement the `TriageLayer` (Layer 1) to act as an incredibly fast hardware-level block against noise, loops, and unauthenticated users to avoid burning LLM compute budget on irrelevant webhooks.
+
+### Decision
+
+Implemented `DeterministicTriageLayer` with four strict rules evaluated sequentially:
+
+1. **Empty Body Check:** Immediate drop for payloads with no meaningful text.
+2. **Bot Loop Preventer:** Immediate drop if the sender ends with `[bot]` or equals the orchestrator's configured `bot_name`. This eliminates infinite webhook echo loops.
+3. **Explicit Mention Check:** The bot MUST be explicitly `@` mentioned in the body string to be considered actionable. We do not passively read traffic for intent detection in Layer 1.
+4. **Hardcoded Authorization:** Accepts an injected list of `authorized_users`. If the list is empty, it fails open (allow all non-bots). If provided, it acts as a strict allowlist.
+
+### Consequences
+
+* **Positive:** Guaranteed zero LLM spend on noise. Simple to test. Extensible rule chain.
+* **Negative:** Triage is extremely rigid. A user misspelling `@charlie-bot` will be dropped silently without any LLM fallback attempt.

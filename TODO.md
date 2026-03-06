@@ -20,13 +20,13 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 
 - [ ] Define webhook event schemas (e.g., GitHub issue comments, PR reviews)
 - [ ] Create a CLI interface to accept incoming webhook payloads (via file or stdin)
-- [ ] Implement fast, non-LLM heuristic checks (authorization, bot-mention verification)
-- [ ] Implement noise and loop filtering (drop known bot-to-bot loop patterns)
-- [ ] Write unit tests for Layer 1 filtering logic
-- [ ] Phase Wrap-up: AI-Readability Refactor Pass (Comments & Doc pointers)
-- [ ] Phase Wrap-up: Ensure 100% Core Test Coverage
-- [ ] Phase Wrap-up: Update Architecture Decision Log (ADL)
-- [ ] 🛑 STOP AND SYNC: Review Phase 3 with user
+- [x] Implement fast, non-LLM heuristic checks (authorization, bot-mention verification)
+- [x] Implement noise and loop filtering (drop known bot-to-bot loop patterns)
+- [x] Write unit tests for Layer 1 filtering logic
+- [x] Phase Wrap-up: AI-Readability Refactor Pass (Comments & Doc pointers)
+- [x] Phase Wrap-up: Ensure 100% Core Test Coverage
+- [x] Phase Wrap-up: Update Architecture Decision Log (ADL)
+- [x] 🛑 STOP AND SYNC: Review Phase 3 with user
 
 ## Phase 4: Layer 2 - State Mapping (The Retriever)
 
