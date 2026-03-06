@@ -44,6 +44,9 @@ class OrchestratorApp:
         # Layer 1: Triage (The Bouncer)
         l1_result = self.triage_layer.evaluate(payload)
         if not l1_result.is_actionable:
+            # NOTE (For AI Agents): Layer 1 deterministic drops deliberately bypass
+            # the ActionDispatcher to save overhead. The dispatcher only
+            # handles complex LLM-evaluated RoutingDecisions (Layer 3).
             logger.info(f"Payload dropped at Layer 1. Reason: {l1_result.reason}")
             return None
 

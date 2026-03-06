@@ -85,3 +85,31 @@ def test_orchestrator_compiles_and_runs():
 
     assert decision is not None
     assert decision.routing_decision.action == "NEW_TASK"
+
+
+def test_orchestrator_layer1_early_drop():
+    """
+    Verifies that a deterministic drop from the Triage layer
+    bypasses the LLM and the ActionDispatcher, returning None.
+    """
+
+    class DroppingTriageLayer:
+        def evaluate(self, payload: WebhookPayload) -> Layer1Result:
+            _ = payload
+            return Layer1Result(is_actionable=False, reason="Noise detected")
+
+    app = OrchestratorApp(
+        triage_layer=DroppingTriageLayer(),
+        retriever_layer=MockRetrieverLayer(),
+        router_layer=MockRouterLayer(),
+        dispatcher=MockActionDispatcher(),
+    )
+
+    sample_payload = WebhookPayload(
+        source_type="github_issue",
+        sender="spammer",
+        body="noise",
+    )
+
+    decision = app.process_webhook(sample_payload)
+    assert decision is None

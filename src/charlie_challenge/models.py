@@ -45,6 +45,7 @@ class WebhookPayload(BaseModel):
 
 # -----------------------------------------------------------------------------
 # 2. Inter-Layer Results
+# (See: docs/initial_design_doc.md -> Section 6. The LLM Decision Contract)
 # -----------------------------------------------------------------------------
 
 
