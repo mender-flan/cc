@@ -4,9 +4,9 @@
 setup:
 	uv sync
 
-# Run tests using pytest
+# Run tests using pytest with coverage
 test:
-	uv run pytest tests/ -v
+	uv run pytest --cov=src --cov-report=term-missing tests/ -v
 
 # Run the ruff linter
 lint:
