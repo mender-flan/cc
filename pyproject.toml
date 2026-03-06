@@ -7,7 +7,9 @@ authors = [
     { name = "mender-flan", email = "151964997+mender-flan@users.noreply.github.com" }
 ]
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "pydantic>=2.12.5",
+]
 
 [project.scripts]
 charlie-challenge = "charlie_challenge:main"
