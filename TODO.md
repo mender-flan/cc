@@ -74,7 +74,25 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 - [x] Phase Wrap-up: Update Architecture Decision Log (ADL)
 - [x] 🛑 STOP AND SYNC: Review Phase 7 with user
 
-## Phase 8: Rigorous Evaluation & Testing
+## Phase 8: Expanded Integration Testing
+
+- [x] Identify happy paths and edge cases for the full orchestrator pipeline
+- [x] Write integration test cases covering happy paths
+- [x] Write integration test cases covering edge cases (e.g., malformed payloads, complex candidate state)
+- [x] Phase Wrap-up: AI-Readability Refactor Pass
+- [x] Phase Wrap-up: Ensure 100% Core Test Coverage
+- [x] Phase Wrap-up: Update Architecture Decision Log (ADL)
+- [ ] 🛑 STOP AND SYNC: Review Phase 8 with user
+
+## Phase 9: Architecture and Code Review
+
+- [ ] Perform comprehensive review of the system architecture against the design doc
+- [ ] Conduct code review for best practices, readability, types, and performance
+- [ ] Identify and resolve any technical debt or architectural smells
+- [ ] Update ADL and overall project documentation with final insights
+- [ ] 🛑 STOP AND SYNC: Review Phase 9 with user
+
+## Phase 10: Rigorous Evaluation (Automated Evals)
 
 - [ ] Build evaluation dataset: Category A (State Collisions & Boundaries)
 - [ ] Build evaluation dataset: Category B (Volatility & Input Synthesis)
@@ -83,4 +101,4 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 - [ ] Phase Wrap-up: AI-Readability Refactor Pass
 - [ ] Phase Wrap-up: Ensure 100% Core Test Coverage
 - [ ] Phase Wrap-up: Update Architecture Decision Log (ADL)
-- [ ] 🛑 STOP AND SYNC: Review Phase 8 with user
+- [ ] 🛑 STOP AND SYNC: Review Phase 10 with user
