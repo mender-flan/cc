@@ -95,11 +95,11 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 
 ## Phase 10: Rigorous Evaluation (Automated Evals)
 
-- [ ] Build evaluation dataset: Category A (State Collisions & Boundaries)
-- [ ] Build evaluation dataset: Category B (Volatility & Input Synthesis)
-- [ ] Build evaluation dataset: Category C (Security, Safety & Prompt Injection)
-- [ ] Implement an automated evaluation runner to test the orchestrator's routing decisions against the datasets
-- [ ] Phase Wrap-up: AI-Readability Refactor Pass
-- [ ] Phase Wrap-up: Ensure 100% Core Test Coverage
-- [ ] Phase Wrap-up: Update Architecture Decision Log (ADL)
+- [x] Build eval dataset: Category A (State Collisions & Boundaries)
+- [x] Build eval dataset: Category B (Volatility & Input Synthesis)
+- [x] Build eval dataset: Category C (Security, Safety & Prompt Injection)
+- [x] Implement an automated evaluation runner
+- [x] Phase Wrap-up: AI-Readability Refactor Pass
+- [x] Phase Wrap-up: Ensure 100% Core Test Coverage
+- [x] Phase Wrap-up: Update Architecture Decision Log (ADL)
 - [ ] 🛑 STOP AND SYNC: Review Phase 10 with user

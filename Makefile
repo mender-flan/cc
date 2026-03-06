@@ -1,4 +1,4 @@
-.PHONY: test lint format check all
+.PHONY: test lint format check all eval
 
 # Setup the environment using uv
 setup:
@@ -7,6 +7,10 @@ setup:
 # Run tests using pytest with coverage
 test:
 	uv run pytest --cov=src --cov-report=term-missing tests/ -v
+
+# Run the rigorous evaluation runner
+eval:
+	uv run python scripts/run_evals.py
 
 # Run the ruff linter
 lint:
