@@ -82,21 +82,17 @@ By passing our Phase 2 Pydantic `RoutingDecision` model directly into the OpenAI
 
 ## 006 The Dispatcher (Layer 4)
 
-* **Date:** 2026-03-06
-* **Status:** Accepted
+## Phase 6: Layer 4 - The Dispatcher
 
-### Context
+**Context:** The LLM Router emits structured JSON describing what the active backend *should* do, but we need a formalized seam between the reasoning engine and the actual system executing side-effects (e.g. creating issues, tagging users, spinning up agent jobs).
+**Decision:** We define an abstract `DispatcherLayer` interface that accepts the validated `SystemAnalysis` output and translates the `RoutingAction` Enum into concrete backend commands.
+**Rationale:** This decoupling ensures the core prompt engineering can evolve independently of the backend SDK definitions, and allows the Orchestrator to easily support multiple platforms (Slack, JIRA, GitHub) by just injecting a new Dispatcher layer implementation.
 
-Phase 6 implementation of the backend dispatcher. We need to formalize the LLM JSON decision into real deterministic system outcomes.
+## Phase 7: Antifragility - Debouncing and Synthesis
 
-### Decision
-
-1. We introduced a formal `DispatchResult` dataclass to cap off the pipeline execution cycle rather than returning the raw `RoutingDecision`.
-2. The `EventDispatcherLayer` reads the explicitly validated literal from Layer 3 (`DROP`, `NOTIFY_EXISTING`, `NEW_TASK`) and handles the simulated business logic.
-
-### Rationale
-
-By fully abstracting the backend interactions away from Layer 3, the orchestrator acts independently regardless of whether it triggers synchronous Python lambdas, Argo workflow jobs, or Kafka events. The framework is strictly decoupled.
+**Context:** Users often fire multiple rapid, sometimes contradictory comments in succession (e.g. "Do X", "Wait no, do Y", "Actually X was right but use Z"). Processing these synchronously through the Orchestrator would result in thrashing the active worker agents.
+**Decision:** We introduce a stateful `Debouncer` queue *before* the Orchestrator pipeline. It temporarily batches incoming `WebhookPayload`s logically by their `source_type` and `sender` (target entity ID). After a brief window, it flushes the queue, chronologically concatenating the message bodies into a single, synthesized payload.
+**Rationale:** The LLM Router's `SystemAnalysis` schema is already explicitly designed to detect noise and synthesize ambiguous tasks. By grouping the webhooks first, we offload the difficult task of reconciling contradictory statements to the LLM layer, turning a fragile architectural race condition into a robust design pattern.
 
 ---
 
