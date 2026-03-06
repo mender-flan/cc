@@ -101,3 +101,44 @@ def test_triage_authorization_enforced():
     assert invalid_result.is_actionable is False
     assert invalid_result.reason is not None
     assert "authorized" in invalid_result.reason.lower()
+
+
+def test_triage_active_task_bypass():
+    # Even with an empty body and no mention, if there are active candidate tasks, it passes
+    triage = DeterministicTriageLayer(bot_name="charlie-bot")
+    payload = WebhookPayload(
+        source_type="github_issue",
+        sender="human_user",
+        body="",
+        candidateTasks=[
+            {"id": "task_1", "goal": "Fix bug", "state": "running"}  # pyright: ignore[reportArgumentType]
+        ],
+    )
+    result = triage.evaluate(payload)
+    assert result.is_actionable is True
+
+
+def test_triage_mention_in_code_block():
+    triage = DeterministicTriageLayer(bot_name="charlie-bot")
+    payload = WebhookPayload(
+        source_type="github_issue",
+        sender="human_user",
+        body="Here is some code:\n```javascript\n// @charlie-bot please fix\n```",
+    )
+    result = triage.evaluate(payload)
+    assert result.is_actionable is False
+    assert result.reason is not None
+    assert "mention" in result.reason.lower()
+
+
+def test_triage_mention_in_quote():
+    triage = DeterministicTriageLayer(bot_name="charlie-bot")
+    payload = WebhookPayload(
+        source_type="github_issue",
+        sender="human_user",
+        body="> @charlie-bot fix this\n\nI don't think that will work.",
+    )
+    result = triage.evaluate(payload)
+    assert result.is_actionable is False
+    assert result.reason is not None
+    assert "mention" in result.reason.lower()

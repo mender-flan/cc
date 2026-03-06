@@ -71,11 +71,16 @@ def test_sample_payloads_integration():
     assert "mention" in results["signal_gh_0001"].reason.lower()
 
     # 0002: Mentions @charlie inside a code block
-    # (Currently layer 1 is a naive regex/string match, so it passes)
-    assert results["signal_gh_0002"].is_actionable is True
+    # (With new Phase 3.5 heuristic, this is correctly ignored!)
+    assert results["signal_gh_0002"].is_actionable is False
+    assert results["signal_gh_0002"].reason is not None
+    assert "mention" in results["signal_gh_0002"].reason.lower()
 
     # 0003: Mentions @charlie inside a quote block >>
-    assert results["signal_gh_0003"].is_actionable is True
+    # (With new Phase 3.5 heuristic, this is correctly ignored!)
+    assert results["signal_gh_0003"].is_actionable is False
+    assert results["signal_gh_0003"].reason is not None
+    assert "mention" in results["signal_gh_0003"].reason.lower()
 
     # 0005: "charlie" mentioned, but NOT with an @ token
     assert results["signal_gh_0005"].is_actionable is False

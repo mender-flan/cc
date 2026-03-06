@@ -30,6 +30,8 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 
 ## Phase 4: Layer 2 - State Mapping (The Retriever)
 
+*Note: Ensure `test_sample_payloads.py` continues to pass as we implement this layer, adding checks for CandidateTasks correlation.*
+
 - [ ] Define data models for incoming messages, focusing on the `candidateTasks` field
 - [ ] Implement logic to extract `candidateTasks` from the webhook payload to determine the active state
 - [ ] Implement evaluation logic to map the incoming signal to the provided `candidateTasks`
