@@ -49,7 +49,7 @@ class WebhookPayload(BaseModel):
 # -----------------------------------------------------------------------------
 
 
-class Layer1Result(BaseModel):
+class TriageResult(BaseModel):
     """
     The output of the Triage Layer (The Bouncer).
     Determines if the payload is actionable before wasting LLM compute.

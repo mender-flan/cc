@@ -1,7 +1,7 @@
 from typing import Protocol
 from charlie_challenge.models import (
     WebhookPayload,
-    Layer1Result,
+    TriageResult,
     CandidateTask,
     RoutingDecision,
 )
@@ -9,12 +9,12 @@ from charlie_challenge.models import (
 
 class TriageLayer(Protocol):
     """
-    Layer 1: Deterministic Triage (The Bouncer).
+    Triage Layer: Deterministic Triage (The Bouncer).
     Responsible for fast, non-LLM heuristic checks to filter out noise,
     loops, and unauthorized requests.
     """
 
-    def evaluate(self, payload: WebhookPayload) -> Layer1Result: ...
+    def evaluate(self, payload: WebhookPayload) -> TriageResult: ...
 
 
 class RetrieverLayer(Protocol):

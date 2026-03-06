@@ -1,6 +1,6 @@
 from charlie_challenge.models import (
     WebhookPayload,
-    Layer1Result,
+    TriageResult,
     CandidateTask,
     RoutingDecision,
     RoutingAction,
@@ -11,8 +11,8 @@ from charlie_challenge.app import OrchestratorApp
 
 
 class MockTriageLayer:
-    def evaluate(self, payload: WebhookPayload) -> Layer1Result:  # pyright: ignore[reportUnusedParameter]
-        return Layer1Result(is_actionable=True)
+    def evaluate(self, payload: WebhookPayload) -> TriageResult:  # pyright: ignore[reportUnusedParameter]
+        return TriageResult(is_actionable=True)
 
 
 class MockRetrieverLayer:
@@ -87,16 +87,16 @@ def test_orchestrator_compiles_and_runs():
     assert decision.routing_decision.action == "NEW_TASK"
 
 
-def test_orchestrator_layer1_early_drop():
+def test_orchestrator_triage_early_drop():
     """
     Verifies that a deterministic drop from the Triage layer
     bypasses the LLM and the ActionDispatcher, returning None.
     """
 
     class DroppingTriageLayer:
-        def evaluate(self, payload: WebhookPayload) -> Layer1Result:
+        def evaluate(self, payload: WebhookPayload) -> TriageResult:
             _ = payload
-            return Layer1Result(is_actionable=False, reason="Noise detected")
+            return TriageResult(is_actionable=False, reason="Noise detected")
 
     app = OrchestratorApp(
         triage_layer=DroppingTriageLayer(),
