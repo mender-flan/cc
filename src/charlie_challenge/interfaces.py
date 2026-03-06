@@ -4,6 +4,7 @@ from charlie_challenge.models import (
     TriageResult,
     CandidateTask,
     RoutingDecision,
+    DispatchResult,
 )
 
 
@@ -41,13 +42,9 @@ class RouterLayer(Protocol):
     ) -> RoutingDecision: ...
 
 
-class ActionDispatcher(Protocol):
-    """
-    Responsible for executing the final `RoutingDecision` (e.g., actually
-    sending the 'DROP' log, the 'NOTIFY_EXISTING' queue update, or the
-    'NEW_TASK' spawn request).
-    """
+class DispatcherLayer(Protocol):
+    """Layer 4: Translates routing decisions into literal backend system actions."""
 
     def dispatch(
-        self, decision: RoutingDecision, original_payload: WebhookPayload
-    ) -> None: ...
+        self, decision: RoutingDecision, payload: WebhookPayload
+    ) -> DispatchResult: ...

@@ -53,21 +53,22 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 - [ ] Phase Wrap-up: Update Architecture Decision Log (ADL)
 - [ ] 🛑 STOP AND SYNC: Review Phase 5 with user
 
-## Phase 6: Antifragility - Debouncing & Synthesis
+## Phase 6: Layer 4 - The Dispatcher
+
+- [x] Implement the `DispatcherLayer` interface in `dispatcher.py`
+- [x] Implement the `DROP` action handler (logging and dropping the payload gracefully)
+- [x] Implement the `NOTIFY_EXISTING` action handler (simulating appending the signal to an active agent's context)
+- [x] Implement the `NEW_TASK` action handler (simulating queueing a new environment/agent to be spawned)
+- [x] Hook the `DispatcherLayer` into the `app.py` process pipeline to return the final execution status
+- [x] Phase Wrap-up: AI-Readability Refactor Pass
+- [x] Phase Wrap-up: Ensure 100% Core Test Coverage
+- [x] Phase Wrap-up: Update Architecture Decision Log (ADL)
+- [ ] 🛑 STOP AND SYNC: Review Phase 6 with user
+
+## Phase 7: Antifragility - Debouncing & Synthesis (Optional Bonus)
 
 - [ ] Implement a temporal windowing/debouncing mechanism for incoming webhooks on the same issue
 - [ ] Create the logic to bundle rapidly-fired comments and synthesize them into a single "goal delta"
-- [ ] Test the debouncing behavior to ensure it prevents duplicate agent notifications
-- [ ] Phase Wrap-up: AI-Readability Refactor Pass
-- [ ] Phase Wrap-up: Ensure 100% Core Test Coverage
-- [ ] Phase Wrap-up: Update Architecture Decision Log (ADL)
-- [ ] 🛑 STOP AND SYNC: Review Phase 6 with user
-
-## Phase 7: Action Execution & Dispatch
-
-- [ ] Implement the `DROP` action handler (logging and observability)
-- [ ] Implement the `NOTIFY_EXISTING` action handler (appending the signal/delta to an active agent's context)
-- [ ] Implement the `NEW_TASK` action handler (queueing a new environment/agent to be spawned)
 - [ ] Phase Wrap-up: AI-Readability Refactor Pass
 - [ ] Phase Wrap-up: Ensure 100% Core Test Coverage
 - [ ] Phase Wrap-up: Update Architecture Decision Log (ADL)

@@ -1,10 +1,10 @@
 import logging
-from charlie_challenge.models import WebhookPayload, RoutingDecision
+from charlie_challenge.models import WebhookPayload, DispatchResult
 from charlie_challenge.interfaces import (
     TriageLayer,
     RetrieverLayer,
     RouterLayer,
-    ActionDispatcher,
+    DispatcherLayer,
 )
 
 logger = logging.getLogger(__name__)
@@ -20,24 +20,25 @@ class OrchestratorApp:
     triage_layer: TriageLayer
     retriever_layer: RetrieverLayer
     router_layer: RouterLayer
-    dispatcher: ActionDispatcher
+    dispatcher: DispatcherLayer
 
     def __init__(
         self,
         triage_layer: TriageLayer,
         retriever_layer: RetrieverLayer,
         router_layer: RouterLayer,
-        dispatcher: ActionDispatcher,
+        dispatcher: DispatcherLayer,
     ) -> None:
         self.triage_layer = triage_layer
         self.retriever_layer = retriever_layer
         self.router_layer = router_layer
         self.dispatcher = dispatcher
 
-    def process_webhook(self, payload: WebhookPayload) -> RoutingDecision | None:
+    def process_webhook(self, payload: WebhookPayload) -> DispatchResult | None:
         """
-        Processes a structured webhook payload through the three layers.
-        Returns the final RoutingDecision, or None if dropped early tightly.
+        Orchestrates the entire input pipeline for a webhook.
+        Returns a literal DispatchResult (what happened to the backend system),
+        or None if triage completely dropped it early.
         """
         logger.info(f"Processing payload from {payload.sender} ({payload.source_type})")
 
@@ -54,10 +55,18 @@ class OrchestratorApp:
         candidates = self.retriever_layer.extract_candidates(payload)
         logger.info(f"Extracted {len(candidates)} candidate tasks from context.")
 
-        # Layer 3: Evaluate tradeoffs and route (The Brain)
-        decision = self.router_layer.route(payload, candidates)
+        # Layer 3: Router
+        router_decision = self.router_layer.route(payload, candidates)
+        if not router_decision:
+            logger.info("Layer 3 output was None. Stopping.")
+            return None
 
-        # Action Dispatch execution
-        self.dispatcher.dispatch(decision, payload)
+        logger.info(
+            f"Layer 3 Output -> Action: {router_decision.routing_decision.action}"
+        )
 
-        return decision
+        # Layer 4: Dispatcher
+        dispatch_result = self.dispatcher.dispatch(router_decision, payload)
+        logger.info(f"Layer 4 Output -> Dispatch Status: {dispatch_result.status}")
+
+        return dispatch_result

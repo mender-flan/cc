@@ -1,5 +1,6 @@
 from typing import Any, Literal
 from pydantic import BaseModel, Field
+from dataclasses import dataclass
 
 # -----------------------------------------------------------------------------
 # 1. Payload & Context Models
@@ -120,3 +121,15 @@ class RoutingDecision(BaseModel):
     system_analysis: SystemAnalysis
     pareto_tradeoff_evaluation: ParetoTradeoffEvaluation
     routing_decision: RoutingAction
+
+
+@dataclass
+class DispatchResult:
+    """
+    The absolute final output of the Orchestrator pipeline.
+    Represents the literal action taken against the backend system.
+    """
+
+    status: str  # "DROPPED", "NOTIFIED", "QUEUED"
+    job_id: str | None = None
+    target_agent_id: str | None = None

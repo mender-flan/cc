@@ -80,6 +80,26 @@ By passing our Phase 2 Pydantic `RoutingDecision` model directly into the OpenAI
 
 ---
 
+## 006 The Dispatcher (Layer 4)
+
+* **Date:** 2026-03-06
+* **Status:** Accepted
+
+### Context
+
+Phase 6 implementation of the backend dispatcher. We need to formalize the LLM JSON decision into real deterministic system outcomes.
+
+### Decision
+
+1. We introduced a formal `DispatchResult` dataclass to cap off the pipeline execution cycle rather than returning the raw `RoutingDecision`.
+2. The `EventDispatcherLayer` reads the explicitly validated literal from Layer 3 (`DROP`, `NOTIFY_EXISTING`, `NEW_TASK`) and handles the simulated business logic.
+
+### Rationale
+
+By fully abstracting the backend interactions away from Layer 3, the orchestrator acts independently regardless of whether it triggers synchronous Python lambdas, Argo workflow jobs, or Kafka events. The framework is strictly decoupled.
+
+---
+
 ## 002: Core System Interface Design
 
 * **Date:** 2026-03-06

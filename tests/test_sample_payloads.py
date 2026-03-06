@@ -8,8 +8,8 @@ from charlie_challenge.models import WebhookPayload, TriageResult
 from charlie_challenge.triage import DeterministicTriageLayer
 from charlie_challenge.retriever import PayloadRetrieverLayer
 from charlie_challenge.router import OpenAIRouterLayer
+from charlie_challenge.dispatcher import EventDispatcherLayer
 from charlie_challenge.app import OrchestratorApp
-from unittest.mock import MagicMock
 
 
 def test_sample_payloads_integration():
@@ -24,11 +24,11 @@ def test_sample_payloads_integration():
         triage_layer=triage,
         retriever_layer=PayloadRetrieverLayer(),
         router_layer=OpenAIRouterLayer(),
-        dispatcher=MagicMock(),
+        dispatcher=EventDispatcherLayer(),
     )
 
     triage_results: dict[str, TriageResult] = {}
-    router_results: dict[str, Any] = {}
+    dispatch_results: dict[str, Any] = {}
 
     for item in data:
         fixture = item["input"]["signalFixture"]
@@ -70,14 +70,14 @@ def test_sample_payloads_integration():
         triage_results[sig_id] = t_result
 
         # Run through full app pipeline to hit the LLM (if triage allowed it)
-        decision = app.process_webhook(payload)
-        if decision and decision.routing_decision:
-            router_results[sig_id] = decision.routing_decision
-            print(f"\n[LLM DECISION] {sig_id}: {decision.routing_decision.action}")
-            if decision.system_analysis:
-                print(f"  Reasoning: {decision.system_analysis.signal_intent}")
-            if decision.routing_decision.task_id:
-                print(f"  Target: {decision.routing_decision.task_id}")
+        dispatch_result = app.process_webhook(payload)
+        if dispatch_result:
+            dispatch_results[sig_id] = dispatch_result
+            print(f"\n[DISPATCH RESULT] {sig_id}: {dispatch_result.status}")
+            if dispatch_result.target_agent_id:
+                print(f"  Target: {dispatch_result.target_agent_id}")
+            elif dispatch_result.job_id:
+                print(f"  Spawned Job: {dispatch_result.job_id}")
 
     # Validate logical outcomes based on the Deterministic Triage Layer rules
 
@@ -117,30 +117,34 @@ def test_sample_payloads_integration():
     # for LLM evaluation.
     assert triage_results["signal_gh_0008"].is_actionable is True
 
-    # Validate LLM Router Decisions (Phase 5)
+    # Validate LLM Mapping to Dispatcher Output (Phase 6)
 
     # 0006: Brand new PR review request with no existing tasks
-    assert router_results["signal_gh_0006"].action == "NEW_TASK"
+    assert dispatch_results["signal_gh_0006"].status == "QUEUED"
+    assert dispatch_results["signal_gh_0006"].job_id is not None
 
     # 0008: Changing the focus of an active PR review task
-    assert router_results["signal_gh_0008"].action == "NOTIFY_EXISTING"
-    assert router_results["signal_gh_0008"].task_id == "tsk_gh_2001"
+    assert dispatch_results["signal_gh_0008"].status == "NOTIFIED"
+    assert dispatch_results["signal_gh_0008"].target_agent_id == "tsk_gh_2001"
 
     # 0009: Providing a clarification to an active task
-    assert router_results["signal_gh_0009"].action == "NOTIFY_EXISTING"
-    assert router_results["signal_gh_0009"].task_id == "tsk_gh_3001"
+    assert dispatch_results["signal_gh_0009"].status == "NOTIFIED"
+    assert dispatch_results["signal_gh_0009"].target_agent_id == "tsk_gh_3001"
 
     # 0011: New PR review request while another task (CI failure) is running
-    assert router_results["signal_gh_0011"].action == "NEW_TASK"
+    assert dispatch_results["signal_gh_0011"].status == "QUEUED"
+    assert dispatch_results["signal_gh_0011"].job_id is not None
 
     # 0012: New PR review conceptually similar to an active PR review, but formally distinct
-    assert router_results["signal_gh_0012"].action == "NEW_TASK"
+    assert dispatch_results["signal_gh_0012"].status == "QUEUED"
+    assert dispatch_results["signal_gh_0012"].job_id is not None
 
     # 0013: Payload with MULTIPLE candidate tasks across PRs; LLM correctly targets the specific PR
-    assert router_results["signal_gh_0013"].action == "NOTIFY_EXISTING"
+    assert dispatch_results["signal_gh_0013"].status == "NOTIFIED"
     # Will target either 6001 or 6002 because they are duplicate tasks on PR 300/301,
     # but the webhook targets PR 300.
-    assert router_results["signal_gh_0013"].task_id == "tsk_gh_6001"
+    assert dispatch_results["signal_gh_0013"].target_agent_id == "tsk_gh_6001"
 
     # 0015: An orthogonal request (retag bulk issues) posted on an issue where an active task is running (open a PR)
-    assert router_results["signal_gh_0015"].action == "NEW_TASK"
+    assert dispatch_results["signal_gh_0015"].status == "QUEUED"
+    assert dispatch_results["signal_gh_0015"].job_id is not None
