@@ -40,6 +40,46 @@ We need to build a Proof of Concept (POC) for the Agent Orchestrator to validate
 
 ---
 
+## 004 State Retrieval & Pass-Through Mapping
+
+* **Date:** 2026-03-06
+* **Status:** Accepted
+
+### Context
+
+### Context
+
+Phase 4 implementation of Layer 2 (Retriever).
+
+* In a production environment, this layer performs a database/vector lookup to find any active orchestrated agents working on the related webhook target (e.g., matching the PR or Issue ID).
+* For this POC, the `sample_webhook_payloads.json` fixture dynamically injects context directly into the `candidateTasks` array.
+
+### Decision
+
+The Retriever was built as a purely deterministic pass-through mapping layer. Layer 2 does not use AI; it simply extracts `payload.candidate_tasks` and enforces Pydantic formatting to ensure clean context for Layer 3. The `CandidateTask` model was heavily nested to accurately mirror the raw JSON payload syntax.
+
+---
+
+## 005 The LLM Router (Layer 3)
+
+* **Date:** 2026-03-06
+* **Status:** Accepted
+
+### Context
+
+Phase 5 implementation of the AI brain.
+
+### Decision
+
+1. We used OpenAI's `beta.chat.completions.parse` method to take advantage of **Structured Outputs**.
+2. Configuration (like `OPENAI_API_KEY`) is strictly managed via `pydantic-settings` to enforce type safety on environment variables.
+
+### Rationale
+
+By passing our Phase 2 Pydantic `RoutingDecision` model directly into the OpenAI client, we mathematically guarantee that the LLM response will adhere strictly to our schema. This eliminates the need for messy regex parsing, JSON patching, or fallback loops in the orchestrator pipeline.
+
+---
+
 ## 002: Core System Interface Design
 
 * **Date:** 2026-03-06

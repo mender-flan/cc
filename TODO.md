@@ -32,21 +32,21 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 
 *Note: Ensure `test_sample_payloads.py` continues to pass as we implement this layer, adding checks for CandidateTasks correlation.*
 
-- [ ] Define data models for incoming messages, focusing on the `candidateTasks` field
-- [ ] Implement logic to extract `candidateTasks` from the webhook payload to determine the active state
-- [ ] Implement evaluation logic to map the incoming signal to the provided `candidateTasks`
-- [ ] Write tests to verify state mapping and extraction accuracy
-- [ ] Phase Wrap-up: AI-Readability Refactor Pass
-- [ ] Phase Wrap-up: Ensure 100% Core Test Coverage
-- [ ] Phase Wrap-up: Update Architecture Decision Log (ADL)
-- [ ] 🛑 STOP AND SYNC: Review Phase 4 with user
+- [x] Define data models for incoming messages, focusing on the `candidateTasks` field
+- [x] Implement logic to extract `candidateTasks` from the webhook payload to determine the active state
+- [x] Implement evaluation logic to map the incoming signal to the provided `candidateTasks`
+- [x] Write tests to verify state mapping and extraction accuracy
+- [x] Phase Wrap-up: AI-Readability Refactor Pass
+- [x] Phase Wrap-up: Ensure 100% Core Test Coverage
+- [x] Phase Wrap-up: Update Architecture Decision Log (ADL)
+- [x] 🛑 STOP AND SYNC: Review Phase 4 with user
 
 ## Phase 5: Layer 3 - The LLM Router (The Brain)
 
-- [ ] Define the strict JSON schema for the LLM output (as specified in the design doc)
-- [ ] Integrate with an LLM provider (e.g., OpenAI, Anthropic, Gemini)
-- [ ] Design and implement the Chain-of-Thought prompting strategy based on the routing decision matrix
-- [ ] Implement logic to perform the LLM call, parse the JSON, and validate the decision contract
+- [x] Define the strict JSON schema for the LLM output (as specified in the design doc)
+- [x] Integrate with an LLM provider (e.g., OpenAI, Anthropic, Gemini)
+- [x] Design and implement the Chain-of-Thought prompting strategy based on the routing decision matrix
+- [x] Implement logic to perform the LLM call, parse the JSON, and validate the decision contract
 - [ ] Create unit tests for Layer 3's prompt generation and response parsing
 - [ ] Phase Wrap-up: AI-Readability Refactor Pass
 - [ ] Phase Wrap-up: Ensure 100% Core Test Coverage
