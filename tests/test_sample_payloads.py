@@ -6,6 +6,7 @@ from pathlib import Path
 
 from charlie_challenge.models import WebhookPayload, TriageResult
 from charlie_challenge.triage import DeterministicTriageLayer
+from charlie_challenge.retriever import PayloadRetrieverLayer
 from charlie_challenge.app import OrchestratorApp
 from unittest.mock import MagicMock
 
@@ -20,7 +21,7 @@ def test_sample_payloads_integration():
 
     app = OrchestratorApp(
         triage_layer=triage,
-        retriever_layer=MagicMock(),
+        retriever_layer=PayloadRetrieverLayer(),
         router_layer=MagicMock(),
         dispatcher=MagicMock(),
     )
@@ -52,8 +53,14 @@ def test_sample_payloads_integration():
         if body is None:
             body = ""
 
+        # Extract candidate tasks from the JSON fixture
+        candidate_tasks = item["input"].get("candidateTasks", [])
+
         payload = WebhookPayload(
-            source_type=fixture["eventType"], sender=sender, body=body
+            source_type=fixture["eventType"],
+            sender=sender,
+            body=body,
+            candidateTasks=candidate_tasks,
         )
 
         # Evaluate via Triage Layer for assertions
@@ -95,7 +102,8 @@ def test_sample_payloads_integration():
     assert results["signal_gh_0007"].reason is not None
     assert "empty" in results["signal_gh_0007"].reason.lower()
 
-    # 0008: Follow-up comment from a user, but it lacks the @charlie mention locally
-    assert results["signal_gh_0008"].is_actionable is False
-    assert results["signal_gh_0008"].reason is not None
-    assert "mention" in results["signal_gh_0008"].reason.lower()
+    # 0008: Follow-up comment from a user, no @charlie mention locally.
+    # However, because we now extract `candidateTasks` from the payload (Phase 4),
+    # the Triage Layer's Context Bypass (Phase 3.5) correctly allows this through
+    # for LLM evaluation.
+    assert results["signal_gh_0008"].is_actionable is True

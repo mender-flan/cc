@@ -76,9 +76,7 @@ def test_orchestrator_compiles_and_runs():
         source_type="github_issue",
         sender="user_1",
         body="Create a new feature",
-        candidateTasks=[
-            CandidateTask(id="task_1", goal="Fix bug", state="In Progress")
-        ],
+        candidateTasks=[CandidateTask(id="task_1", status="running")],
     )
 
     decision = app.process_webhook(sample_payload)

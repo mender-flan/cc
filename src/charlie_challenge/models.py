@@ -6,6 +6,15 @@ from pydantic import BaseModel, Field
 # -----------------------------------------------------------------------------
 
 
+class CandidateTaskMessageContent(BaseModel):
+    type: str
+    text: str
+
+
+class CandidateTaskMessage(BaseModel):
+    content: list[CandidateTaskMessageContent]
+
+
 class CandidateTask(BaseModel):
     """
     Represents an active agent's state. Extracted from the webhook payload's
@@ -13,9 +22,12 @@ class CandidateTask(BaseModel):
     """
 
     id: str = Field(..., description="Unique identifier for the active agent/task.")
-    goal: str = Field(..., description="The current active goal of the agent.")
-    state: str = Field(
-        ..., description="The current execution state (e.g., 'In Progress', 'Blocked')."
+    status: str = Field(
+        default="unknown", description="The current execution state (e.g., 'running')."
+    )
+    message: CandidateTaskMessage | None = Field(
+        default=None,
+        description="The textual representation of the agent's goal and context.",
     )
 
 
