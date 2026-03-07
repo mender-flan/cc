@@ -63,7 +63,12 @@ def test_sample_payloads_integration():
         canonical_uri_data = fixture.get("canonicalUriData", {})
         owner = canonical_uri_data.get("owner", "unknown")
         repo = canonical_uri_data.get("repo", "unknown")
-        issue_number = canonical_uri_data.get("issueNumber", "unknown")
+
+        # GitHub uses issue numbers and pull numbers interchangeably for thread grouping
+        issue_number = canonical_uri_data.get("issueNumber") or canonical_uri_data.get(
+            "pullNumber", "unknown"
+        )
+
         thread_id = None
         if owner != "unknown" and repo != "unknown" and issue_number != "unknown":
             thread_id = f"{owner}/{repo}/{issue_number}"
