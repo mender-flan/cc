@@ -59,11 +59,21 @@ def test_sample_payloads_integration():
         # Extract candidate tasks from the JSON fixture
         candidate_tasks = item["input"].get("candidateTasks", [])
 
+        # Extract logical thread ID for grouping
+        canonical_uri_data = fixture.get("canonicalUriData", {})
+        owner = canonical_uri_data.get("owner", "unknown")
+        repo = canonical_uri_data.get("repo", "unknown")
+        issue_number = canonical_uri_data.get("issueNumber", "unknown")
+        thread_id = None
+        if owner != "unknown" and repo != "unknown" and issue_number != "unknown":
+            thread_id = f"{owner}/{repo}/{issue_number}"
+
         payload = WebhookPayload(
             source_type=fixture["eventType"],
             sender=sender,
             body=body,
             candidateTasks=candidate_tasks,
+            thread_id=thread_id,
         )
 
         # Evaluate via Triage Layer for assertions
@@ -171,16 +181,19 @@ def test_debouncer_with_router_synthesis():
         sender="alice",
         source_type="github_issue",
         body="@charlie-bot write a quick sorting function in python",
+        thread_id="acme/rocket/99",
     )
     p2 = WebhookPayload(
         sender="alice",
         source_type="github_issue",
         body="Actually no wait, make it in javascript",
+        thread_id="acme/rocket/99",
     )
     p3 = WebhookPayload(
         sender="alice",
         source_type="github_issue",
         body="@charlie-bot nevermind, python was right, but use the built-in sorted() and wrap it in a class",
+        thread_id="acme/rocket/99",
     )
 
     # Hit the webhook ingestion endpoint 3 times
@@ -191,9 +204,7 @@ def test_debouncer_with_router_synthesis():
     # Simulate the background worker waking up to flush the queue
     results = app.process_queue()
 
-    # The debouncer groups by sender+source_type
-    # Using our new POC logic, the grouping key is: 'github_issue_alice'
-    group_key = f"{p1.source_type}_{p1.sender}"
+    group_key = "acme/rocket/99"
 
     assert len(results) == 1
     assert group_key in results
@@ -204,4 +215,4 @@ def test_debouncer_with_router_synthesis():
     assert result.job_id is not None
 
     # Check the console output or the synthesized prompt (simulated by validating execution path)
-    print(f"\n[CHAOS TEST DISPATCH RESULT]: {result.status} (Job: {result.job_id})")
+    print(f"\\n[CHAOS TEST DISPATCH RESULT]: {result.status} (Job: {result.job_id})")

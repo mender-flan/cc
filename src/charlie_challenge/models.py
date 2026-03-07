@@ -45,6 +45,10 @@ class WebhookPayload(BaseModel):
     body: str = Field(
         ..., description="The raw unformatted text/payload from the user."
     )
+    thread_id: str | None = Field(
+        default=None,
+        description="The unique identifier for the thread (e.g. repo/issue_number).",
+    )
     candidate_tasks: list[CandidateTask] = Field(
         default_factory=list,
         alias="candidateTasks",

@@ -17,9 +17,12 @@ class Debouncer:
 
     def _get_target_group_id(self, payload: WebhookPayload) -> str:
         """
-        Determines the grouping key. For simplicity in this POC, we group by
-        the webhook's sender and source_type.
+        Determines the grouping key. We group by the physical thread ID (e.g. PR/Issue)
+        to ensure multiple users on the same thread are batched together.
+        Fallback to source_type and sender if no thread_id is available.
         """
+        if payload.thread_id:
+            return payload.thread_id
         return f"{payload.source_type}_{payload.sender}"
 
     def add(self, payload: WebhookPayload) -> None:
@@ -65,6 +68,7 @@ class Debouncer:
             else base_payload.sender,
             source_type=base_payload.source_type,
             body=synthesized_body,
+            thread_id=base_payload.thread_id,
         )
 
         _ = self._queue.pop(group_id)

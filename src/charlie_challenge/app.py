@@ -66,8 +66,8 @@ class OrchestratorApp:
             # Use the normal pipeline on the combined chunk
             result = self.process_webhook(payload)
 
-            # The payload.sender acts as the group id in the debouncer POC
-            group_key = f"{payload.source_type}_{payload.sender}"
+            # The target_group_id acts as the key
+            group_key = payload.thread_id or f"{payload.source_type}_{payload.sender}"
             results[group_key] = result
 
         return results

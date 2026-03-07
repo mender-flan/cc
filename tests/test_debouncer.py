@@ -2,8 +2,12 @@ from charlie_challenge.debouncer import Debouncer
 from charlie_challenge.models import WebhookPayload
 
 
-def _build_payload(sender: str, source_type: str, body: str) -> WebhookPayload:
-    return WebhookPayload(sender=sender, source_type=source_type, body=body)
+def _build_payload(
+    sender: str, source_type: str, body: str, thread_id: str | None = None
+) -> WebhookPayload:
+    return WebhookPayload(
+        sender=sender, source_type=source_type, body=body, thread_id=thread_id
+    )
 
 
 def test_debouncer_groups_by_sender_and_source():
@@ -56,17 +60,21 @@ def test_debouncer_synthesizes_multiple_payloads():
     assert bob_result.body == "I agree with Y"
 
 
-def test_debouncer_multi_user_sender_override():
-    # If we hack the internal queue to combine users, the synthesized sender should change
+def test_debouncer_groups_by_thread_id_multi_user():
+    # Demonstrates that multiple users commenting on the same thread are batched together
     debouncer = Debouncer()
-    p1 = _build_payload("alice", "github_issue", "comment 1")
-    p2 = _build_payload("bob", "github_issue", "comment 2")
+    p1 = _build_payload("alice", "github_issue", "comment 1", thread_id="org/repo/42")
+    p2 = _build_payload("bob", "github_issue", "comment 2", thread_id="org/repo/42")
 
-    debouncer._queue["test_group"] = [p1, p2]  # pyright: ignore[reportPrivateUsage]
+    debouncer.add(p1)
+    debouncer.add(p2)
 
-    result = debouncer.flush("test_group")
+    result = debouncer.flush("org/repo/42")
     assert result is not None
     assert result.sender == "Multiple Users"
+    assert result.thread_id == "org/repo/42"
+    assert "comment 1" in result.body
+    assert "comment 2" in result.body
 
 
 def test_debouncer_flush_all():

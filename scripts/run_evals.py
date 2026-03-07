@@ -1,8 +1,10 @@
+# pyright: reportAny=false, reportUnknownVariableType=false, reportUnknownMemberType=false, reportUnknownArgumentType=false, reportExplicitAny=false
 import json
 from pathlib import Path
 from pydantic import ValidationError
 from rich.console import Console
 from rich.table import Table
+from typing import Any
 
 from charlie_challenge.models import WebhookPayload
 from charlie_challenge.triage import DeterministicTriageLayer
@@ -16,7 +18,7 @@ console = Console()
 
 def run_evaluation(
     dataset_path: Path, app: OrchestratorApp
-) -> tuple[int, int, list[dict]]:
+) -> tuple[int, int, list[dict[str, Any]]]:
     total = 0
     passed = 0
     failures = []
