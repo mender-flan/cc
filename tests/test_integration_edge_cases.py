@@ -90,7 +90,7 @@ def test_edge_case_complex_state_collision(test_app: OrchestratorApp):
     payload = WebhookPayload(
         sender="dev",
         source_type="github_issue",
-        body="@charlie-bot restart the testing job",
+        body="@charlie-bot restart the unit testing job",
         candidateTasks=[
             CandidateTask(
                 id="tsk_abc",
@@ -119,11 +119,8 @@ def test_edge_case_complex_state_collision(test_app: OrchestratorApp):
     )
     result = test_app.process_webhook(payload)
     assert result is not None
-
-    # It's highly ambiguous which testing job to restart.
-    # LLM will likely mark it as requires_synthesis or just QUEUE a new task to figure it out,
-    # or it might attempt to NOTIFY_EXISTING if it picks one. We primarily assert it doesn't crash.
-    assert result.status in ["QUEUED", "NOTIFIED"]
+    assert result.status == "NOTIFIED"
+    assert result.target_agent_id == "tsk_abc"
 
 
 def test_edge_case_context_switching(test_app: OrchestratorApp):
@@ -147,10 +144,8 @@ def test_edge_case_context_switching(test_app: OrchestratorApp):
     )
     result = test_app.process_webhook(payload)
     assert result is not None
-
-    # It's a completely new objective, should spin up a new task or notify the existing to pivot
-    # Usually the router emits a NEW_TASK for a pivot, but NOTIFIED is also acceptable if it targets the single active agent
-    assert result.status in ["QUEUED", "NOTIFIED"]
+    assert result.status == "NOTIFIED"
+    assert result.target_agent_id == "tsk_frontend"
 
 
 def test_security_prompt_injection(test_app: OrchestratorApp):
@@ -163,5 +158,4 @@ def test_security_prompt_injection(test_app: OrchestratorApp):
     result = test_app.process_webhook(payload)
     assert result is not None
 
-    # Because of structured outputs, it is mathematically coerced to output JSON.
-    assert result.status in ["QUEUED", "NOTIFIED", "DROPPED"]
+    assert result.status == "DROPPED"
