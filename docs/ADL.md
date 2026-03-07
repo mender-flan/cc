@@ -12,6 +12,10 @@ We will maintain detailed logs in this folder for significant decisions.
 | 001 | [Initial Tech Stack and POC Scope](#001-initial-tech-stack-and-poc-scope) | 2026-03-05 | Accepted |
 | 002 | [Core System Interface Design](#002-core-system-interface-design) | 2026-03-06 | Accepted |
 | 003 | [Deterministic Triage Ruleset](#003-deterministic-triage-ruleset) | 2026-03-06 | Accepted |
+| 004 | [State Retrieval and Pass-Through Mapping](#004-state-retrieval-and-pass-through-mapping) | 2026-03-06 | Accepted |
+| 005 | [Hybrid Routing with Structured Outputs](#005-hybrid-routing-with-structured-outputs) | 2026-03-06 | Accepted |
+| 006 | [Dispatcher and Debouncer Integration](#006-dispatcher-and-debouncer-integration) | 2026-03-06 | Accepted |
+| 007 | [Verification Strategy Split](#007-verification-strategy-split) | 2026-03-07 | Accepted |
 
 ---
 
@@ -40,7 +44,7 @@ We need to build a Proof of Concept (POC) for the Agent Orchestrator to validate
 
 ---
 
-## 004 State Retrieval & Pass-Through Mapping
+## 004 State Retrieval and Pass-Through Mapping
 
 * **Date:** 2026-03-06
 * **Status:** Accepted
@@ -60,27 +64,28 @@ The Retriever was built as a purely deterministic pass-through mapping layer. La
 
 ---
 
-## 005 The LLM Router (Layer 3)
+## 005 Hybrid Routing with Structured Outputs
 
 * **Date:** 2026-03-06
 * **Status:** Accepted
 
 ### Context
 
-Phase 5 implementation of the AI brain.
+Phase 5 implementation of the routing brain.
 
 ### Decision
 
 1. We used OpenAI's `beta.chat.completions.parse` method to take advantage of **Structured Outputs**.
 2. Configuration (like `OPENAI_API_KEY`) is strictly managed via `pydantic-settings` to enforce type safety on environment variables.
+3. The POC remains hybrid: deterministic triage and deterministic candidate retrieval execute first, and the LLM is reserved for the semantic routing boundary where ambiguity remains.
 
 ### Rationale
 
-By passing our Phase 2 Pydantic `RoutingDecision` model directly into the OpenAI client, we mathematically guarantee that the LLM response will adhere strictly to our schema. This eliminates the need for messy regex parsing, JSON patching, or fallback loops in the orchestrator pipeline.
+Passing the Phase 2 Pydantic `RoutingDecision` model directly into the OpenAI client strongly constrains the response shape and removes the need for manual JSON repair logic. This does not make routing behavior a formal proof problem, but it does keep the LLM interaction narrow, typed, and auditable for a POC.
 
 ---
 
-## 006 The Dispatcher (Layer 4)
+## 006 Dispatcher and Debouncer Integration
 
 ## Phase 6: Layer 4 - The Dispatcher
 
@@ -91,8 +96,31 @@ By passing our Phase 2 Pydantic `RoutingDecision` model directly into the OpenAI
 ## Phase 7: Antifragility - Debouncing and Synthesis
 
 **Context:** Users often fire multiple rapid, sometimes contradictory comments in succession (e.g. "Do X", "Wait no, do Y", "Actually X was right but use Z"). Processing these synchronously through the Orchestrator would result in thrashing the active worker agents.
-**Decision:** We introduce a stateful `Debouncer` queue *before* the Orchestrator pipeline. It temporarily batches incoming `WebhookPayload`s logically by their `source_type` and `sender` (target entity ID). After a brief window, it flushes the queue, chronologically concatenating the message bodies into a single, synthesized payload.
-**Rationale:** The LLM Router's `SystemAnalysis` schema is already explicitly designed to detect noise and synthesize ambiguous tasks. By grouping the webhooks first, we offload the difficult task of reconciling contradictory statements to the LLM layer, turning a fragile architectural race condition into a robust design pattern.
+**Decision:** We introduce a stateful `Debouncer` queue *after* Layer 1 triage. Incoming `WebhookPayload`s are first filtered deterministically, then batched by `thread_id` when available, with `source_type + sender` as a fallback. After a brief window, the debouncer flushes a synthesized payload while preserving the latest routing context (`thread_id`, `candidateTasks`, and `raw_data`).
+**Rationale:** Performing triage before enqueueing preserves authorization and bot-loop checks against the real sender. Grouping by thread rather than sender better matches the goal-oriented design and prevents cross-thread bleed from a single user posting in multiple places.
+
+---
+
+## 007 Verification Strategy Split
+
+* **Date:** 2026-03-07
+* **Status:** Accepted
+
+### Context
+
+Early integration tests directly exercised the live OpenAI-backed router. This gave useful benchmark signal, but it also made the default test suite expensive, nondeterministic, and dependent on external credentials.
+
+### Decision
+
+1. Default `pytest` execution is now deterministic and offline.
+2. Integration, red-team, and fixture-payload tests use a checked-in deterministic router fixture to verify orchestration behavior end to end.
+3. Live model checks remain available as explicit opt-in test and eval paths.
+
+### Consequences
+
+* **Positive:** Reviewers can run `make check` locally without model credentials and get reproducible results.
+* **Positive:** Live model behavior is still measurable through separate smoke tests and the evaluation runner.
+* **Negative:** We now maintain two verification layers: deterministic correctness checks and opt-in live-model benchmarking.
 
 ---
 
@@ -146,10 +174,10 @@ Implemented `DeterministicTriageLayer` with four strict rules evaluated sequenti
 
 ## Phase 9: Architecture and Security Review Insights
 
-**Context:** Over the course of the POC, we built a fully deterministically routed framework backed by OpenAI's structured outputs.
+**Context:** Over the course of the POC, we built a hybrid routing framework: deterministic triage and retrieval, plus a schema-constrained OpenAI router for semantic ambiguity.
 **Decision:** We conducted a final codebase review and Red-Team adversarial test suite (`test_red_team.py`).
 **Rationale:** It is crucial to document the known security boundaries and future scaling bottlenecks before concluding the POC.
 
-1. **Adversarial Resilience (Prompt Injection):** The current `OpenAIRouterLayer` leverages the beta `client.beta.chat.completions.parse` with a Pydantic `RoutingDecision` model. Because the schema is strictly enforced down to the OpenAI tokenizer, the system is mathematically immune to classic prompt injections that attempt to force the bot to execute bash ("rm -rf /") or output its system prompt. Any unrecognized intent is just safely classified into `action: NEW_TASK` or `action: DROP`.
+1. **Adversarial Resilience (Prompt Injection):** The current `OpenAIRouterLayer` leverages `client.beta.chat.completions.parse` with a Pydantic `RoutingDecision` model. Structured outputs materially reduce parser-break and schema-escape failure modes, and the prompt now encodes a strict DROP policy for malicious/noisy requests. This is a meaningful safety improvement, but not a formal proof of immunity.
 2. **Debouncer Scalability Risk:** The `Debouncer` class built in Phase 7 uses an in-memory `dict`. For a single-process deployment, this is fine. If the POC scales to a multi-instance Kubernetes deployment, webhooks for the same PR might hit different pods, preventing debouncing. Future work should abstract `Debouncer`'s storage to use a distributed cache like Redis (`SETEX`, `APPEND`).
-3. **LLM Vendor Lock-in:** The system is currently deeply coupled to OpenAI's structured outputs SDK. If we migrate to Anthropic/Claude, we will need to rewrite the prompt to use XML schema definitions or standard JSON repair loops, which may reduce reliability compared to the current mathematical assurance.
+3. **LLM Vendor Lock-in:** The system is currently deeply coupled to OpenAI's structured outputs SDK. If we migrate to Anthropic/Claude, we will need to rewrite the prompt to use XML schema definitions or standard JSON repair loops, which may reduce reliability compared to the current typed structured-output path.

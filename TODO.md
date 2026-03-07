@@ -19,7 +19,7 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 ## Phase 3: Layer 1 - Deterministic Triage (The Bouncer)
 
 - [x] Define webhook event schemas (e.g., GitHub issue comments, PR reviews)
-- [ ] Create a CLI interface to accept incoming webhook payloads (via file or stdin)
+- [x] Create a CLI interface to accept incoming webhook payloads (via file or stdin)
 - [x] Implement fast, non-LLM heuristic checks (authorization, bot-mention verification)
 - [x] Implement noise and loop filtering (drop known bot-to-bot loop patterns)
 - [x] Write unit tests for Layer 1 filtering logic

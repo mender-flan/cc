@@ -1,7 +1,7 @@
 [project]
 name = "charlie-challenge"
 version = "0.1.0"
-description = "Add your description here"
+description = "POC goal-oriented orchestrator for routing webhook signals into agent tasks"
 readme = "README.md"
 authors = [
     { name = "mender-flan", email = "151964997+mender-flan@users.noreply.github.com" }
