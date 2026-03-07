@@ -57,6 +57,11 @@ def test_router_returns_structured_decision():
 
     # Assert it called the client
     assert mock_client.beta.chat.completions.parse.called
+    call_kwargs = mock_client.beta.chat.completions.parse.call_args.kwargs
+    assert call_kwargs["response_format"] is RoutingDecision
+    assert call_kwargs["temperature"] == 0.0
+    assert call_kwargs["messages"][0]["role"] == "system"
+    assert call_kwargs["messages"][1]["role"] == "user"
     assert result == expected_decision
     assert result.routing_decision.action == "NEW_TASK"
 

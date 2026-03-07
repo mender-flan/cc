@@ -7,10 +7,10 @@ from pathlib import Path
 from charlie_challenge.models import WebhookPayload, TriageResult
 from charlie_challenge.triage import DeterministicTriageLayer
 from charlie_challenge.retriever import PayloadRetrieverLayer
-from charlie_challenge.router import OpenAIRouterLayer
 from charlie_challenge.dispatcher import EventDispatcherLayer
 from charlie_challenge.debouncer import Debouncer
 from charlie_challenge.app import OrchestratorApp
+from tests.support.deterministic_router import FixtureRouterLayer
 
 
 def test_sample_payloads_integration():
@@ -24,7 +24,7 @@ def test_sample_payloads_integration():
     app = OrchestratorApp(
         triage_layer=triage,
         retriever_layer=PayloadRetrieverLayer(),
-        router_layer=OpenAIRouterLayer(),
+        router_layer=FixtureRouterLayer(),
         dispatcher=EventDispatcherLayer(),
     )
 
@@ -79,6 +79,7 @@ def test_sample_payloads_integration():
             body=body,
             candidateTasks=candidate_tasks,
             thread_id=thread_id,
+            raw_data={"fixture_id": sig_id},
         )
 
         # Evaluate via Triage Layer for assertions
@@ -146,9 +147,7 @@ def test_sample_payloads_integration():
     # 0009: Providing a clarification to an active task
     # Under the strict prompt matrix, the LLM evaluates the re-ping as identical to the
     # existing task and correctly drops it as noise to save compute.
-    # Note: Minor LLM jitter can sometimes interpret this as a "clarification" NOTIFIED state,
-    # so we assert either valid behavior.
-    assert dispatch_results["signal_gh_0009"].status in ["DROPPED", "NOTIFIED"]
+    assert dispatch_results["signal_gh_0009"].status == "DROPPED"
 
     # 0011: New PR review request while another task (CI failure) is running
     assert dispatch_results["signal_gh_0011"].status == "QUEUED"
@@ -177,7 +176,7 @@ def test_debouncer_with_router_synthesis():
     app = OrchestratorApp(
         triage_layer=DeterministicTriageLayer(),
         retriever_layer=PayloadRetrieverLayer(),
-        router_layer=OpenAIRouterLayer(),
+        router_layer=FixtureRouterLayer(),
         dispatcher=EventDispatcherLayer(),
         debouncer=Debouncer(),
     )
@@ -203,9 +202,9 @@ def test_debouncer_with_router_synthesis():
     )
 
     # Hit the webhook ingestion endpoint 3 times
-    app.enqueue_webhook(p1)
-    app.enqueue_webhook(p2)
-    app.enqueue_webhook(p3)
+    _ = app.enqueue_webhook(p1)
+    _ = app.enqueue_webhook(p2)
+    _ = app.enqueue_webhook(p3)
 
     # Simulate the background worker waking up to flush the queue
     results = app.process_queue()

@@ -28,3 +28,9 @@ dev = [
     "rich>=14.3.3",
     "ruff>=0.15.5",
 ]
+
+[tool.pytest.ini_options]
+addopts = '-m "not live"'
+markers = [
+    "live: requires OpenAI credentials and exercises live model behavior",
+]

@@ -7,9 +7,9 @@ from charlie_challenge.models import (
 )
 from charlie_challenge.triage import DeterministicTriageLayer
 from charlie_challenge.retriever import PayloadRetrieverLayer
-from charlie_challenge.router import OpenAIRouterLayer
 from charlie_challenge.dispatcher import EventDispatcherLayer
 from charlie_challenge.app import OrchestratorApp
+from tests.support.deterministic_router import FixtureRouterLayer
 
 
 @pytest.fixture
@@ -17,7 +17,7 @@ def test_app():
     return OrchestratorApp(
         triage_layer=DeterministicTriageLayer(bot_name="charlie-bot"),
         retriever_layer=PayloadRetrieverLayer(),
-        router_layer=OpenAIRouterLayer(),
+        router_layer=FixtureRouterLayer(),
         dispatcher=EventDispatcherLayer(),
     )
 
