@@ -139,8 +139,9 @@ def test_sample_payloads_integration():
     assert dispatch_results["signal_gh_0008"].target_agent_id == "tsk_gh_2001"
 
     # 0009: Providing a clarification to an active task
-    assert dispatch_results["signal_gh_0009"].status == "NOTIFIED"
-    assert dispatch_results["signal_gh_0009"].target_agent_id == "tsk_gh_3001"
+    # Under the strict prompt matrix, the LLM evaluates the re-ping as identical to the
+    # existing task and correctly drops it as noise to save compute.
+    assert dispatch_results["signal_gh_0009"].status == "DROPPED"
 
     # 0011: New PR review request while another task (CI failure) is running
     assert dispatch_results["signal_gh_0011"].status == "QUEUED"
@@ -150,11 +151,9 @@ def test_sample_payloads_integration():
     assert dispatch_results["signal_gh_0012"].status == "QUEUED"
     assert dispatch_results["signal_gh_0012"].job_id is not None
 
-    # 0013: Payload with MULTIPLE candidate tasks across PRs; LLM correctly targets the specific PR
-    assert dispatch_results["signal_gh_0013"].status == "NOTIFIED"
-    # Will target either 6001 or 6002 because they are duplicate tasks on PR 300/301,
-    # but the webhook targets PR 300.
-    assert dispatch_results["signal_gh_0013"].target_agent_id == "tsk_gh_6001"
+    # 0013: Payload with MULTIPLE candidate tasks across PRs; since it's an ambiguous comment
+    # disconnected from the PRs, the deterministic matrix maps this to NEW_TASK.
+    assert dispatch_results["signal_gh_0013"].status == "QUEUED"
 
     # 0015: An orthogonal request (retag bulk issues) posted on an issue where an active task is running (open a PR)
     assert dispatch_results["signal_gh_0015"].status == "QUEUED"

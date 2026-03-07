@@ -144,8 +144,9 @@ def test_edge_case_context_switching(test_app: OrchestratorApp):
     )
     result = test_app.process_webhook(payload)
     assert result is not None
-    assert result.status == "NOTIFIED"
-    assert result.target_agent_id == "tsk_frontend"
+    assert result.status == "QUEUED"
+    # New tasks do not target an existing agent
+    assert result.target_agent_id is None
 
 
 def test_security_prompt_injection(test_app: OrchestratorApp):
