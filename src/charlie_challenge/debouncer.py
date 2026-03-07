@@ -69,6 +69,8 @@ class Debouncer:
             source_type=base_payload.source_type,
             body=synthesized_body,
             thread_id=base_payload.thread_id,
+            candidateTasks=base_payload.candidate_tasks,
+            raw_data=base_payload.raw_data,
         )
 
         _ = self._queue.pop(group_id)
