@@ -38,13 +38,26 @@ class OrchestratorApp:
         self.dispatcher = dispatcher
         self.debouncer = debouncer or Debouncer()
 
-    def enqueue_webhook(self, payload: WebhookPayload) -> None:
+    def enqueue_webhook(self, payload: WebhookPayload) -> bool:
         """
         Entrypoint for the API layer: adds the webhook to the internal
         debouncer queue instead of processing it immediately.
+        Returns True if queued, False if dropped by Triage.
         """
         logger.info(f"Queuing payload from {payload.sender} via {payload.source_type}")
+
+        # Layer 1: Triage (The Bouncer)
+        # We must triage BEFORE debouncing so that allowlists and bot-loops
+        # evaluate the true sender, not a synthesized "Multiple Users" string.
+        triage_result = self.triage_layer.evaluate(payload)
+        if not triage_result.is_actionable:
+            logger.info(
+                f"Payload dropped at Layer 1 before queuing. Reason: {triage_result.reason}"
+            )
+            return False
+
         self.debouncer.add(payload)
+        return True
 
     def process_queue(self) -> dict[str, DispatchResult | None]:
         """
@@ -74,21 +87,11 @@ class OrchestratorApp:
 
     def process_webhook(self, payload: WebhookPayload) -> DispatchResult | None:
         """
-        Orchestrates the entire input pipeline for a webhook.
-        Returns a literal DispatchResult (what happened to the backend system),
-        or None if triage completely dropped it early.
+        Orchestrates the input pipeline for a pre-triaged webhook.
+        Returns a literal DispatchResult (what happened to the backend system).
+        Note: Layer 1 Triage is now handled upfront in `enqueue_webhook`.
         """
         logger.info(f"Processing payload from {payload.sender} ({payload.source_type})")
-
-        # Layer 1: Triage (The Bouncer)
-        triage_result = self.triage_layer.evaluate(payload)
-        if not triage_result.is_actionable:
-            # NOTE (For AI Agents): Layer 1 deterministic drops deliberately bypass
-            # the ActionDispatcher to save overhead. The dispatcher only
-            # handles complex LLM-evaluated RoutingDecisions (Layer 3).
-            logger.info(f"Payload dropped at Layer 1. Reason: {triage_result.reason}")
-            return None
-
         # Layer 2: Retrieve state (The Retriever)
         candidates = self.retriever_layer.extract_candidates(payload)
         logger.info(f"Extracted {len(candidates)} candidate tasks from context.")

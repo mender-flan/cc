@@ -111,5 +111,5 @@ def test_orchestrator_triage_early_drop():
         body="noise",
     )
 
-    decision = app.process_webhook(sample_payload)
-    assert decision is None
+    enqueued = app.enqueue_webhook(sample_payload)
+    assert enqueued is False

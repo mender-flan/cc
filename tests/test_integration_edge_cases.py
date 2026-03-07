@@ -81,9 +81,9 @@ def test_edge_case_malformed_empty_body(test_app: OrchestratorApp):
         body="   ",  # Whitespace only
         candidateTasks=[],
     )
-    result = test_app.process_webhook(payload)
+    enqueued = test_app.enqueue_webhook(payload)
     # Should drop at layer 1
-    assert result is None
+    assert enqueued is False
 
 
 def test_edge_case_complex_state_collision(test_app: OrchestratorApp):

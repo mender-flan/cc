@@ -105,5 +105,5 @@ def test_red_team_unauthorized_drop():
         candidateTasks=[],
     )
 
-    result = secure_app.process_webhook(payload)
-    assert result is None  # Triage layer drops it immediately.
+    enqueued = secure_app.enqueue_webhook(payload)
+    assert enqueued is False  # Triage layer drops it immediately.
