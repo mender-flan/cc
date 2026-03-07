@@ -76,8 +76,8 @@ class OrchestratorApp:
                 f"Processing synthesized payload batch (sender: {payload.sender})"
             )
 
-            # Use the normal pipeline on the combined chunk
-            result = self.process_webhook(payload)
+            # Use the internal pipeline on the combined chunk
+            result = self._execute_pipeline(payload)
 
             # The target_group_id acts as the key
             group_key = payload.thread_id or f"{payload.source_type}_{payload.sender}"
@@ -87,9 +87,23 @@ class OrchestratorApp:
 
     def process_webhook(self, payload: WebhookPayload) -> DispatchResult | None:
         """
-        Orchestrates the input pipeline for a pre-triaged webhook.
+        Synchronous processing path for a webhook, bypassing the debouncer.
+        Performs Layer 1 Triage before executing the pipeline.
+        Returns None if dropped by Triage.
+        """
+        triage_result = self.triage_layer.evaluate(payload)
+        if not triage_result.is_actionable:
+            logger.info(
+                f"Payload dropped at Layer 1 synchronously. Reason: {triage_result.reason}"
+            )
+            return None
+
+        return self._execute_pipeline(payload)
+
+    def _execute_pipeline(self, payload: WebhookPayload) -> DispatchResult | None:
+        """
+        Internal orchestrator pipeline for a pre-triaged or synthesized webhook.
         Returns a literal DispatchResult (what happened to the backend system).
-        Note: Layer 1 Triage is now handled upfront in `enqueue_webhook`.
         """
         logger.info(f"Processing payload from {payload.sender} ({payload.source_type})")
         # Layer 2: Retrieve state (The Retriever)
