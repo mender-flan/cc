@@ -18,7 +18,7 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 
 ## Phase 3: Layer 1 - Deterministic Triage (The Bouncer)
 
-- [ ] Define webhook event schemas (e.g., GitHub issue comments, PR reviews)
+- [x] Define webhook event schemas (e.g., GitHub issue comments, PR reviews)
 - [ ] Create a CLI interface to accept incoming webhook payloads (via file or stdin)
 - [x] Implement fast, non-LLM heuristic checks (authorization, bot-mention verification)
 - [x] Implement noise and loop filtering (drop known bot-to-bot loop patterns)
@@ -47,11 +47,11 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 - [x] Integrate with an LLM provider (e.g., OpenAI, Anthropic, Gemini)
 - [x] Design and implement the Chain-of-Thought prompting strategy based on the routing decision matrix
 - [x] Implement logic to perform the LLM call, parse the JSON, and validate the decision contract
-- [ ] Create unit tests for Layer 3's prompt generation and response parsing
-- [ ] Phase Wrap-up: AI-Readability Refactor Pass
-- [ ] Phase Wrap-up: Ensure 100% Core Test Coverage
-- [ ] Phase Wrap-up: Update Architecture Decision Log (ADL)
-- [ ] 🛑 STOP AND SYNC: Review Phase 5 with user
+- [x] Create unit tests for Layer 3's prompt generation and response parsing
+- [x] Phase Wrap-up: AI-Readability Refactor Pass
+- [x] Phase Wrap-up: Ensure 100% Core Test Coverage
+- [x] Phase Wrap-up: Update Architecture Decision Log (ADL)
+- [x] 🛑 STOP AND SYNC: Review Phase 5 with user
 
 ## Phase 6: Layer 4 - The Dispatcher
 
@@ -63,7 +63,7 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 - [x] Phase Wrap-up: AI-Readability Refactor Pass
 - [x] Phase Wrap-up: Ensure 100% Core Test Coverage
 - [x] Phase Wrap-up: Update Architecture Decision Log (ADL)
-- [ ] 🛑 STOP AND SYNC: Review Phase 6 with user
+- [x] 🛑 STOP AND SYNC: Review Phase 6 with user
 
 ## Phase 7: Antifragility - Debouncing & Synthesis (Optional Bonus)
 
@@ -82,7 +82,7 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 - [x] Phase Wrap-up: AI-Readability Refactor Pass
 - [x] Phase Wrap-up: Ensure 100% Core Test Coverage
 - [x] Phase Wrap-up: Update Architecture Decision Log (ADL)
-- [ ] 🛑 STOP AND SYNC: Review Phase 8 with user
+- [x] 🛑 STOP AND SYNC: Review Phase 8 with user
 
 ## Phase 9: Architecture and Code Review
 
@@ -91,7 +91,7 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 - [x] Identify and resolve any technical debt or architectural smells
 - [x] Conduct a simulated Red-Team Evaluation against the LLM router
 - [x] Update ADL and overall project documentation with final insights
-- [ ] 🛑 STOP AND SYNC: Review Phase 9 with user
+- [x] 🛑 STOP AND SYNC: Review Phase 9 with user
 
 ## Phase 10: Rigorous Evaluation (Automated Evals)
 
@@ -102,4 +102,4 @@ This document outlines the initial tasks required to build the Agent Orchestrato
 - [x] Phase Wrap-up: AI-Readability Refactor Pass
 - [x] Phase Wrap-up: Ensure 100% Core Test Coverage
 - [x] Phase Wrap-up: Update Architecture Decision Log (ADL)
-- [ ] 🛑 STOP AND SYNC: Review Phase 10 with user
+- [x] 🛑 STOP AND SYNC: Review Phase 10 with user
