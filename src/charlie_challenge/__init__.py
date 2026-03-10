@@ -24,12 +24,14 @@ def build_default_app() -> OrchestratorApp:
     require OpenAI credentials until the app is actually executed.
     """
     from charlie_challenge.router import OpenAIRouterLayer
-    from charlie_challenge.settings import config
+    from charlie_challenge.settings import get_settings
+
+    settings = get_settings()
 
     return OrchestratorApp(
         triage_layer=DeterministicTriageLayer(
-            bot_name=config.bot_name,
-            authorized_users=config.authorized_users,
+            bot_name=settings.bot_name,
+            authorized_users=settings.authorized_users,
         ),
         retriever_layer=PayloadRetrieverLayer(),
         router_layer=OpenAIRouterLayer(),

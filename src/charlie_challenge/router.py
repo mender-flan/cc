@@ -5,7 +5,7 @@ from pydantic import ValidationError
 
 from charlie_challenge.models import WebhookPayload, CandidateTask, RoutingDecision
 from charlie_challenge.interfaces import RouterLayer
-from charlie_challenge.settings import config
+from charlie_challenge.settings import get_settings
 from charlie_challenge.prompts import ROUTER_SYSTEM_PROMPT
 
 logger = logging.getLogger(__name__)
@@ -23,10 +23,16 @@ class OpenAIRouterLayer(RouterLayer):
     client: OpenAI
     model: str
 
-    def __init__(self, client: OpenAI | None = None) -> None:
-        # Allow injecting a custom/mock client, otherwise build from settings
-        self.client = client or OpenAI(api_key=config.openai_api_key)
-        self.model = config.openai_model
+    def __init__(self, client: OpenAI | None = None, model: str = "gpt-4o") -> None:
+        # Allow injecting a custom/mock client so tests do not require settings.
+        if client is None:
+            settings = get_settings()
+            self.client = OpenAI(api_key=settings.openai_api_key)
+            self.model = settings.openai_model
+            return
+
+        self.client = client
+        self.model = model
 
     def route(  # pyright: ignore[reportImplicitOverride]
         self, payload: WebhookPayload, candidates: list[CandidateTask]
